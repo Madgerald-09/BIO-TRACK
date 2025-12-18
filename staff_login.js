@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 // Redirect to staff dashboard after 1.5 seconds
                 setTimeout(() => {
-                    window.location.href = '/staff-dashboard/';
+                    window.location.href = 'staff_dashboard.html';
                 }, 1500);
             }, 2000);
         }
