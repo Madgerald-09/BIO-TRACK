@@ -1,0 +1,52 @@
+<!-- templates/explore_options.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BioTrack - Explore Options</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'lba_app/css/welcome.css' %}" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1 class="logo">BioTrack</h1>
+        <h2 class="welcome-title">Explore Login Options</h2>
+        <p class="tagline">Choose how you'd like to sign in.</p>
+      </header>
+
+      <main class="login-sections">
+        <div class="login-section staff-section">
+          <h3 class="section-title">Staff</h3>
+          <p class="section-description">
+            Use the staff portal to access internal tools and data.
+          </p>
+          <a href="{% url 'staff_login' %}" class="login-link staff-link"
+            >Go to Staff Login</a
+          >
+        </div>
+
+        <div class="login-section admin-section">
+          <h3 class="section-title">Admin</h3>
+          <p class="section-description">
+            Admins can manage system settings and user accounts.
+          </p>
+          <a href="{% url 'admin_login' %}" class="login-link admin-link"
+            >Go to Admin Login</a
+          >
+        </div>
+
+        <div class="other-options">
+          <a href="{% url 'welcome' %}" class="other-login-link"
+            >Back to Welcome</a
+          >
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p class="copyright">© 2025 BioTrack. All rights reserved.</p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,433 @@
+/* static/lba_app/css/welcome.css - Clean Professional Design */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Clean Animations - NO BLINKING OR DISAPPEARING */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+    50% {
+        box-shadow: 0 8px 30px rgba(44, 82, 130, 0.15);
+    }
+    100% {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -100% center;
+    }
+    100% {
+        background-position: 100% center;
+    }
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Body - Simple and Clean */
+body {
+    background: linear-gradient(135deg, 
+        #ffffff 0%, 
+        #f7fafc 25%, 
+        #edf2f7 50%, 
+        #f7fafc 75%, 
+        #ffffff 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+}
+
+/* Top Navigation Header */
+.top-header {
+    background-color: white;
+    padding: 15px 40px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-logo {
+    height: 32px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.brand-logo:hover .header-logo {
+    transform: rotate(15deg) scale(1.1);
+}
+
+.header-brand-text {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2c5282;
+}
+
+/* Main Container */
+.main-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.two-column-layout {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    gap: 80px;
+    align-items: center;
+}
+
+/* Left Column: Brand Messaging */
+.left-column {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    animation: slideInLeft 0.8s ease-out;
+}
+
+.brand-section {
+    max-width: 500px;
+    text-align: left;
+}
+
+.main-logo-container {
+    margin-bottom: 30px;
+}
+
+.main-logo {
+    height: 80px;
+    width: auto;
+    filter: drop-shadow(0 5px 15px rgba(44, 82, 130, 0.2));
+}
+
+.welcome-headline {
+    color: #2c5282;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+.welcome-description {
+    color: #4a5568;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* Right Column: Login Actions */
+.right-column {
+    flex: 1;
+    max-width: 450px;
+    animation: slideInRight 0.8s ease-out;
+}
+
+/* Login Card Design - No Disappearing */
+.login-card {
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding: 40px 35px;
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: visible;
+    border: 1px solid rgba(226, 232, 240, 0.5);
+    opacity: 1 !important;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.login-card:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.login-card:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.login-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #2c5282, #4299e1, #2c5282);
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite linear;
+}
+
+.login-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(44, 82, 130, 0.15);
+}
+
+.card-icon {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2c5282;
+}
+
+.card-icon i {
+    font-size: 3rem;
+    transition: all 0.3s ease;
+}
+
+.login-card:hover .card-icon i {
+    transform: scale(1.1);
+    color: #4299e1;
+}
+
+.card-title {
+    color: #1a202c;
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.card-description {
+    color: #718096;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Card Buttons */
+.card-button {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.staff-button {
+    background: linear-gradient(135deg, #2c5282 0%, #1a365d 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(44, 82, 130, 0.25);
+}
+
+.staff-button:hover {
+    background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(44, 82, 130, 0.3);
+}
+
+.admin-button {
+    background: linear-gradient(135deg, #2c5282 0%, #1a365d 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(44, 82, 130, 0.25);
+}
+
+.admin-button:hover {
+    background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(44, 82, 130, 0.3);
+}
+
+/* Secondary Action Link */
+.secondary-action {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.secondary-link {
+    color: #4299e1;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.secondary-link:hover {
+    color: #2c5282;
+    text-decoration: underline;
+}
+
+/* Footer */
+.page-footer {
+    background-color: white;
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid #e2e8f0;
+    margin-top: auto;
+}
+
+.copyright {
+    color: #a0aec0;
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .two-column-layout {
+        flex-direction: column;
+        gap: 50px;
+    }
+    
+    .left-column, .right-column {
+        width: 100%;
+        max-width: 500px;
+    }
+    
+    .welcome-headline {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-header {
+        padding: 15px 20px;
+    }
+    
+    .main-container {
+        padding: 30px 15px;
+    }
+    
+    .login-card {
+        padding: 30px 25px;
+    }
+    
+    .welcome-headline {
+        font-size: 2.2rem;
+    }
+    
+    .welcome-description {
+        font-size: 1.1rem;
+    }
+    
+    .card-title {
+        font-size: 1.5rem;
+    }
+    
+    .card-button {
+        padding: 16px;
+        font-size: 1.05rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-logo {
+        height: 26px;
+    }
+    
+    .header-brand-text {
+        font-size: 1.3rem;
+    }
+    
+    .main-logo {
+        height: 65px;
+    }
+    
+    .welcome-headline {
+        font-size: 1.9rem;
+    }
+    
+    .login-card {
+        padding: 25px 20px;
+    }
+    
+    .card-button {
+        padding: 14px;
+        font-size: 1rem;
+    }
+    
+    .card-icon i {
+        font-size: 2.5rem;
+    }
+}
+
+/* Accessibility Focus States */
+*:focus {
+    outline: 2px solid #2c5282;
+    outline-offset: 2px;
+}
