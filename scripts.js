@@ -262,19 +262,19 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    if (exploreOptionsLink) {
-        exploreOptionsLink.addEventListener('click', (event) => {
-            event.preventDefault();
-            showNotification('Exploring other login options...');
-            console.log('Redirecting to explore other login options');
+    // if (exploreOptionsLink) {
+    //     exploreOptionsLink.addEventListener('click', (event) => {
+    //         event.preventDefault();
+    //         showNotification('Exploring other login options...');
+    //         console.log('Redirecting to explore other login options');
             
-            // Simulate a delay before redirecting
-            setTimeout(() => {
-                // In a real app, you would redirect to another page
-                // window.location.href = '/other-login-options';
-                alert('Other login options feature would open here.');
-            }, 400);
-        });
+    //         // Simulate a delay before redirecting
+    //         setTimeout(() => {
+    //             // In a real app, you would redirect to another page
+    //             // window.location.href = '/other-login-options';
+    //             alert('Other login options feature would open here.');
+    //         }, 400);
+    //     });
     }
     
     // Add hover effects to cards
