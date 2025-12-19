@@ -58,6 +58,17 @@
     }
 }
 
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
 @keyframes pulseBlue {
     0% {
         box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.4);
@@ -93,8 +104,11 @@
     }
 }
 
-/* REMOVED: typewriter animation keyframes */
-/* REMOVED: blink animation keyframes */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
 
 /* Enhanced Body with Animated Gradient */
 body {
@@ -155,8 +169,8 @@ body::before {
 /* Main Container with Entrance Animation */
 .login-container {
     width: 100%;
-    max-width: 520px;
-    background-color: white;
+    max-width: 550px;
+    background-color: rgba(255, 255, 255, 0.95);
     border-radius: 20px;
     box-shadow: 
         0 25px 50px rgba(52, 152, 219, 0.15),
@@ -202,7 +216,7 @@ body::before {
     animation: shimmer 3s infinite linear;
 }
 
-/* Title - REMOVED typewriter and blinking effects */
+/* Title */
 .page-title {
     font-size: 2.5rem;
     font-weight: 800;
@@ -214,8 +228,6 @@ body::before {
     animation: fadeInUp 0.8s 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
     opacity: 0;
 }
-
-/* REMOVED: .page-title::after (blinking cursor) */
 
 /* Subtitle with Slide Animation */
 .page-subtitle {
@@ -644,10 +656,11 @@ body::before {
     top: 25px;
     right: 25px;
     z-index: 1000;
+    max-width: 400px;
 }
 
 .notification {
-    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
     color: white;
     padding: 20px 30px;
     border-radius: 12px;
@@ -662,6 +675,14 @@ body::before {
     position: relative;
     overflow: hidden;
     backdrop-filter: blur(10px);
+}
+
+.notification.error {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+.notification.warning {
+    background: linear-gradient(135deg, #f39c12 0%, #d35400 100%);
 }
 
 .notification::before {
@@ -679,6 +700,12 @@ body::before {
 }
 
 /* Responsive Design with Animations */
+@media (max-width: 768px) {
+    .organization-details {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 480px) {
     .login-container {
         max-width: 95%;
@@ -713,6 +740,11 @@ body::before {
         font-size: 1rem;
     }
     
+    .select-wrapper select {
+        padding: 16px 40px 16px 15px;
+        font-size: 1rem;
+    }
+    
     .submit-btn {
         padding: 18px;
         font-size: 1.1rem;
@@ -722,6 +754,7 @@ body::before {
         top: 15px;
         right: 15px;
         left: 15px;
+        max-width: none;
     }
     
     .notification {
@@ -745,12 +778,6 @@ body::before {
     border-top-color: white;
     border-radius: 50%;
     animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
 }
 
 /* Focus States for Accessibility */

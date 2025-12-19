@@ -1,4 +1,3 @@
-<!-- templates/staff_page1.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,34 +6,76 @@
     <title>BioTrack - Staff Dashboard</title>
     <link rel="stylesheet" href="first_page1.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <!-- Chart.js for attendance visualization -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/min/moment.min.js"></script>
 </head>
 <body>
     <!-- Header with Navigation -->
     <header class="staff-header">
         <div class="header-content">
-            <!-- Brand Logo -->
             <div class="brand-section">
                 <img src="images/Biotrack2.png" alt="BioTrack Logo" class="header-logo">
                 <span class="brand-name">BioTrack</span>
             </div>
             
-            <!-- User Profile & Controls -->
             <div class="header-controls">
-                <div class="notification-bell">
+                <div class="notification-bell" id="notificationBell">
                     <i class="fas fa-bell"></i>
                     <span class="notification-count">3</span>
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h4>Notifications</h4>
+                            <span class="mark-read">Mark all as read</span>
+                        </div>
+                        <div class="notification-list">
+                            <div class="notification-item unread">
+                                <i class="fas fa-calendar-check notification-icon"></i>
+                                <div class="notification-content">
+                                    <p>New attendance report available for download</p>
+                                    <span class="notification-time">10 min ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <i class="fas fa-exclamation-triangle notification-icon"></i>
+                                <div class="notification-content">
+                                    <p>System maintenance scheduled for tomorrow</p>
+                                    <span class="notification-time">1 hour ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <i class="fas fa-holiday notification-icon"></i>
+                                <div class="notification-content">
+                                    <p>Holiday schedule for December updated</p>
+                                    <span class="notification-time">2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="user-profile">
+                <div class="user-profile" id="userProfile">
                     <img src="images/staff_avatar.jpeg" alt="Staff Photo" class="profile-photo" id="staffProfilePhoto">
                     <div class="profile-info">
                         <span class="staff-name" id="staffName">Madueke Gerald</span>
                         <span class="staff-id" id="staffID">EMP-001234</span>
                     </div>
                     <i class="fas fa-chevron-down profile-dropdown"></i>
+                    <div class="profile-dropdown-menu" id="profileDropdown">
+                        <a href="#" class="dropdown-item" data-section="profile">
+                            <i class="fas fa-user"></i> My Profile
+                        </a>
+                        <a href="#" class="dropdown-item" data-section="settings">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <a href="#" class="dropdown-item">
+                            <i class="fas fa-question-circle"></i> Help & Support
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="index.html" class="dropdown-item logout">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
                 </div>
-                <a href="welcome.html" class="logout-btn">
+                <a href="index.html" class="logout-btn">
                     <i class="fas fa-sign-out-alt"></i> Logout
                 </a>
             </div>
@@ -54,6 +95,10 @@
                     <i class="fas fa-calendar-check"></i>
                     <span>Attendance</span>
                 </a>
+                <a href="#" class="nav-item" data-section="attendance-sheet">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Attendance Sheet</span>
+                </a>
                 <a href="#" class="nav-item" data-section="reports">
                     <i class="fas fa-chart-bar"></i>
                     <span>Reports</span>
@@ -66,9 +111,12 @@
                     <i class="fas fa-cog"></i>
                     <span>Settings</span>
                 </a>
+                <a href="#" class="nav-item" data-section="help">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help Center</span>
+                </a>
             </nav>
             
-            <!-- Quick Stats in Sidebar -->
             <div class="sidebar-stats">
                 <div class="stat-card">
                     <i class="fas fa-clock stat-icon"></i>
@@ -93,8 +141,8 @@
             <div class="welcome-section" id="dashboardSection">
                 <div class="welcome-card">
                     <div class="welcome-content">
-                        <h1 class="welcome-title">Welcome back, <span id="dynamicStaffName">John</span>!</h1>
-                        <p class="welcome-subtitle">Here's your attendance summary for today</p>
+                        <h1 class="welcome-title">Welcome back, <span id="dynamicStaffName">Madueke</span>!</h1>
+                        <p class="welcome-subtitle">Here's your attendance summary for <span id="currentDate">Today</span></p>
                         
                         <!-- Today's Attendance Status -->
                         <div class="today-status">
@@ -119,6 +167,29 @@
                                     <span class="status-value" id="timeOut">05:30 PM</span>
                                 </div>
                             </div>
+                            <div class="status-card overtime">
+                                <i class="fas fa-clock"></i>
+                                <div class="status-info">
+                                    <span class="status-label">Overtime</span>
+                                    <span class="status-value">1.5 hrs</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Actions -->
+                        <div class="quick-actions">
+                            <button class="quick-btn" id="checkInBtn">
+                                <i class="fas fa-sign-in-alt"></i> Check In
+                            </button>
+                            <button class="quick-btn" id="checkOutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Check Out
+                            </button>
+                            <button class="quick-btn" id="applyLeaveBtn">
+                                <i class="fas fa-umbrella-beach"></i> Apply Leave
+                            </button>
+                            <button class="quick-btn" id="viewReportBtn">
+                                <i class="fas fa-file-alt"></i> View Report
+                            </button>
                         </div>
                     </div>
                     
@@ -129,14 +200,134 @@
                             <div class="photo-overlay">
                                 <span>Verified Employee</span>
                             </div>
+                            <div class="live-status">
+                                <span class="status-dot active"></span>
+                                <span>Currently Active</span>
+                            </div>
                         </div>
                         <div class="photo-info">
-                            <h3 id="fullStaffName">John Doe</h3>
+                            <h3 id="fullStaffName">Madueke Gerald</h3>
                             <p class="staff-position">Senior Research Analyst</p>
                             <p class="staff-department">Ministry of Science & Technology</p>
+                            <div class="employee-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>gerald.madueke@ministry.gov</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+234 801 234 5678</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Abuja, Nigeria</span>
+                                </div>
+                            </div>
                             <div class="employee-badge">
                                 <i class="fas fa-id-badge"></i>
                                 <span>ID: <strong id="employeeID">EMP-001234</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Performance Metrics -->
+                <div class="performance-metrics">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h4><i class="fas fa-chart-line"></i> Monthly Performance</h4>
+                            <span class="metric-trend up">+2.5%</span>
+                        </div>
+                        <div class="metric-chart">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                        <div class="metric-stats">
+                            <div class="stat">
+                                <span class="stat-label">Attendance Rate</span>
+                                <span class="stat-value">94.2%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Punctuality</span>
+                                <span class="stat-value">91.5%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Productivity</span>
+                                <span class="stat-value">88.7%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="upcoming-events">
+                        <div class="events-header">
+                            <h4><i class="fas fa-calendar-alt"></i> Upcoming Events</h4>
+                            <a href="#" class="view-all">View All</a>
+                        </div>
+                        <div class="events-list">
+                            <div class="event-item">
+                                <div class="event-date">
+                                    <span class="event-day">20</span>
+                                    <span class="event-month">DEC</span>
+                                </div>
+                                <div class="event-details">
+                                    <h5>Team Meeting</h5>
+                                    <p>10:00 AM - Conference Room A</p>
+                                </div>
+                            </div>
+                            <div class="event-item">
+                                <div class="event-date holiday">
+                                    <span class="event-day">25</span>
+                                    <span class="event-month">DEC</span>
+                                </div>
+                                <div class="event-details">
+                                    <h5>Christmas Holiday</h5>
+                                    <p>Public Holiday - Office Closed</p>
+                                </div>
+                            </div>
+                            <div class="event-item">
+                                <div class="event-date">
+                                    <span class="event-day">28</span>
+                                    <span class="event-month">DEC</span>
+                                </div>
+                                <div class="event-details">
+                                    <h5>Performance Review</h5>
+                                    <p>2:00 PM - HR Department</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-activity">
+                        <div class="activity-header">
+                            <h4><i class="fas fa-history"></i> Recent Activity</h4>
+                        </div>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <i class="fas fa-check-circle activity-icon success"></i>
+                                <div class="activity-content">
+                                    <p>Checked in at 08:45 AM</p>
+                                    <span class="activity-time">Today, 08:45</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-file-export activity-icon info"></i>
+                                <div class="activity-content">
+                                    <p>Exported monthly report</p>
+                                    <span class="activity-time">Yesterday, 17:30</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-edit activity-icon warning"></i>
+                                <div class="activity-content">
+                                    <p>Updated profile information</p>
+                                    <span class="activity-time">Dec 15, 14:20</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-calendar-plus activity-icon primary"></i>
+                                <div class="activity-content">
+                                    <p>Submitted leave request</p>
+                                    <span class="activity-time">Dec 14, 10:15</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -151,7 +342,8 @@
                         Attendance Records
                     </h2>
                     <div class="view-controls">
-                        <button class="view-btn active" data-view="weekly">Weekly View</button>
+                        <button class="view-btn active" data-view="daily">Daily View</button>
+                        <button class="view-btn" data-view="weekly">Weekly View</button>
                         <button class="view-btn" data-view="monthly">Monthly View</button>
                         <button class="view-btn" data-view="yearly">Yearly Summary</button>
                         <button class="export-btn">
@@ -160,13 +352,100 @@
                     </div>
                 </div>
 
+                <!-- Daily View -->
+                <div class="attendance-view daily-view active-view">
+                    <div class="date-selector">
+                        <button class="date-nav" id="prevDay">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h3 id="currentDay">Today, December 19, 2025</h3>
+                        <button class="date-nav" id="nextDay">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <input type="date" id="datePicker" class="date-picker">
+                    </div>
+                    
+                    <div class="daily-details">
+                        <div class="detail-card">
+                            <h4>Attendance Details</h4>
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <span class="detail-label">Status</span>
+                                    <span class="detail-value status-present">Present</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Time In</span>
+                                    <span class="detail-value">08:45 AM</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Time Out</span>
+                                    <span class="detail-value">05:30 PM</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Total Hours</span>
+                                    <span class="detail-value">8.75 hours</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Break Time</span>
+                                    <span class="detail-value">1.00 hour</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Overtime</span>
+                                    <span class="detail-value">1.25 hours</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="location-card">
+                            <h4><i class="fas fa-map-marker-alt"></i> Location Log</h4>
+                            <div class="location-log">
+                                <div class="location-item">
+                                    <i class="fas fa-sign-in-alt location-icon"></i>
+                                    <div class="location-content">
+                                        <p>Checked in from Office Location</p>
+                                        <span class="location-time">08:45 AM</span>
+                                        <span class="location-address">Ministry Headquarters, Abuja</span>
+                                    </div>
+                                </div>
+                                <div class="location-item">
+                                    <i class="fas fa-coffee location-icon"></i>
+                                    <div class="location-content">
+                                        <p>Break started</p>
+                                        <span class="location-time">12:00 PM</span>
+                                        <span class="location-address">Cafeteria, Building A</span>
+                                    </div>
+                                </div>
+                                <div class="location-item">
+                                    <i class="fas fa-sign-out-alt location-icon"></i>
+                                    <div class="location-content">
+                                        <p>Checked out from Office Location</p>
+                                        <span class="location-time">05:30 PM</span>
+                                        <span class="location-address">Ministry Headquarters, Abuja</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Weekly Attendance -->
-                <div class="attendance-view weekly-view active-view">
+                <div class="attendance-view weekly-view">
+                    <div class="week-selector">
+                        <button class="week-nav" id="prevWeek">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h3 id="currentWeek">Week 51, Dec 15 - Dec 21, 2025</h3>
+                        <button class="week-nav" id="nextWeek">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    
                     <div class="chart-container">
                         <canvas id="weeklyChart"></canvas>
                     </div>
+                    
                     <div class="week-table">
-                        <h3>This Week's Attendance</h3>
+                        <h3>Weekly Summary</h3>
                         <table class="attendance-table">
                             <thead>
                                 <tr>
@@ -176,6 +455,7 @@
                                     <th>Time Out</th>
                                     <th>Status</th>
                                     <th>Hours</th>
+                                    <th>Remarks</th>
                                 </tr>
                             </thead>
                             <tbody id="weeklyTableBody">
@@ -242,6 +522,13 @@
                             </div>
                         </div>
                     </div>
+                    
+                    <div class="month-breakdown">
+                        <h4>Monthly Breakdown</h4>
+                        <div class="breakdown-chart">
+                            <canvas id="monthlyBreakdownChart"></canvas>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Yearly Summary -->
@@ -252,6 +539,9 @@
                             <option value="2024">2024</option>
                             <option value="2023">2023</option>
                         </select>
+                        <button class="compare-btn">
+                            <i class="fas fa-chart-bar"></i> Compare Years
+                        </button>
                     </div>
                     
                     <div class="year-chart-container">
@@ -260,7 +550,7 @@
                     
                     <div class="year-stats">
                         <div class="year-stat-card">
-                            <h4>Annual Summary</h4>
+                            <h4>Annual Summary - 2025</h4>
                             <div class="stat-row">
                                 <span>Total Working Days:</span>
                                 <strong id="yearTotalDays">260</strong>
@@ -277,9 +567,345 @@
                                 <span>Average Hours/Day:</span>
                                 <strong id="yearAvgHours">8.2</strong>
                             </div>
+                            <div class="stat-row">
+                                <span>Total Overtime:</span>
+                                <strong id="yearOvertime">45.5 hrs</strong>
+                            </div>
                             <div class="stat-row highlight">
                                 <span>Annual Attendance Rate:</span>
                                 <strong id="yearAttendanceRate" class="rate-good">94.2%</strong>
+                            </div>
+                        </div>
+                        
+                        <div class="year-stat-card">
+                            <h4>Performance Metrics</h4>
+                            <div class="metric-progress">
+                                <div class="progress-item">
+                                    <span class="progress-label">Punctuality</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 91%"></div>
+                                    </div>
+                                    <span class="progress-value">91%</span>
+                                </div>
+                                <div class="progress-item">
+                                    <span class="progress-label">Productivity</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 88%"></div>
+                                    </div>
+                                    <span class="progress-value">88%</span>
+                                </div>
+                                <div class="progress-item">
+                                    <span class="progress-label">Teamwork</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 93%"></div>
+                                    </div>
+                                    <span class="progress-value">93%</span>
+                                </div>
+                                <div class="progress-item">
+                                    <span class="progress-label">Initiative</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 85%"></div>
+                                    </div>
+                                    <span class="progress-value">85%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance Sheet Section -->
+            <div class="attendance-sheet-section" id="attendanceSheetSection" style="display: none;">
+                <!-- Content from previous attendance sheet -->
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-clipboard-list"></i>
+                        Attendance Management
+                    </h2>
+                    <div class="action-buttons">
+                        <button class="action-btn primary" id="addAttendanceBtn">
+                            <i class="fas fa-plus-circle"></i> Add New Entry
+                        </button>
+                        <button class="action-btn secondary" id="bulkUploadBtn">
+                            <i class="fas fa-upload"></i> Bulk Upload
+                        </button>
+                        <button class="action-btn success" id="downloadSheetBtn">
+                            <i class="fas fa-download"></i> Download Sheet
+                        </button>
+                        <button class="action-btn warning" id="syncDataBtn">
+                            <i class="fas fa-sync-alt"></i> Sync Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters Section -->
+                <div class="filters-section">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label for="dateFilter"><i class="fas fa-calendar-alt"></i> Date Range</label>
+                            <div class="date-range">
+                                <input type="date" id="startDate" value="2025-12-01">
+                                <span>to</span>
+                                <input type="date" id="endDate" value="2025-12-31">
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label for="statusFilter"><i class="fas fa-filter"></i> Status</label>
+                            <select id="statusFilter" class="filter-select">
+                                <option value="all">All Status</option>
+                                <option value="present">Present</option>
+                                <option value="late">Late</option>
+                                <option value="absent">Absent</option>
+                                <option value="half-day">Half Day</option>
+                                <option value="leave">Leave</option>
+                                <option value="holiday">Holiday</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="departmentFilter"><i class="fas fa-building"></i> Department</label>
+                            <select id="departmentFilter" class="filter-select">
+                                <option value="all">All Departments</option>
+                                <option value="research">Research</option>
+                                <option value="administration">Administration</option>
+                                <option value="technical">Technical</option>
+                                <option value="support">Support</option>
+                                <option value="finance">Finance</option>
+                                <option value="hr">Human Resources</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="employeeFilter"><i class="fas fa-user"></i> Employee</label>
+                            <input type="text" id="employeeFilter" class="filter-input" placeholder="Search employee...">
+                        </div>
+                        <button class="filter-btn" id="applyFilters">
+                            <i class="fas fa-search"></i> Apply Filters
+                        </button>
+                        <button class="filter-btn secondary" id="resetFilters">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="quick-stats-row">
+                    <div class="quick-stat">
+                        <i class="fas fa-users"></i>
+                        <div class="quick-stat-info">
+                            <span class="quick-stat-value">85</span>
+                            <span class="quick-stat-label">Total Employees</span>
+                        </div>
+                    </div>
+                    <div class="quick-stat">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="quick-stat-info">
+                            <span class="quick-stat-value">72</span>
+                            <span class="quick-stat-label">Present Today</span>
+                        </div>
+                    </div>
+                    <div class="quick-stat">
+                        <i class="fas fa-clock"></i>
+                        <div class="quick-stat-info">
+                            <span class="quick-stat-value">8.2</span>
+                            <span class="quick-stat-label">Avg Hours/Day</span>
+                        </div>
+                    </div>
+                    <div class="quick-stat">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="quick-stat-info">
+                            <span class="quick-stat-value">94%</span>
+                            <span class="quick-stat-label">Attendance Rate</span>
+                        </div>
+                    </div>
+                    <div class="quick-stat">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div class="quick-stat-info">
+                            <span class="quick-stat-value">7</span>
+                            <span class="quick-stat-label">Late Today</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Sheet Table -->
+                <div class="sheet-container">
+                    <div class="sheet-header">
+                        <h3><i class="fas fa-table"></i> Attendance Records</h3>
+                        <div class="sheet-info">
+                            <span class="record-count">Showing <span id="totalRecords">50</span> records</span>
+                            <span class="summary-text">Total Present: <strong id="totalPresent">45</strong> | Total Absent: <strong id="totalAbsent">3</strong> | Total Late: <strong id="totalLate">2</strong></span>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="attendance-sheet-table" id="attendanceSheetTable">
+                            <thead>
+                                <tr>
+                                    <th class="checkbox-col">
+                                        <input type="checkbox" id="selectAll">
+                                    </th>
+                                    <th>#</th>
+                                    <th>
+                                        <div class="sort-header">
+                                            Employee Name
+                                            <i class="fas fa-sort" data-sort="name"></i>
+                                        </div>
+                                    </th>
+                                    <th>Employee ID</th>
+                                    <th>Department</th>
+                                    <th>
+                                        <div class="sort-header">
+                                            Date
+                                            <i class="fas fa-sort" data-sort="date"></i>
+                                        </div>
+                                    </th>
+                                    <th>Day</th>
+                                    <th>Time In</th>
+                                    <th>Time Out</th>
+                                    <th>Total Hours</th>
+                                    <th>Status</th>
+                                    <th>Remarks</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceSheetBody">
+                                <!-- Attendance data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="table-footer">
+                        <div class="pagination-info">
+                            Showing 1-10 of 50 entries
+                        </div>
+                        <div class="pagination-controls">
+                            <button class="pagination-btn" id="firstPage">
+                                <i class="fas fa-angle-double-left"></i>
+                            </button>
+                            <button class="pagination-btn" id="prevPage">
+                                <i class="fas fa-angle-left"></i>
+                            </button>
+                            <span class="page-numbers">
+                                <span class="page-number active">1</span>
+                                <span class="page-number">2</span>
+                                <span class="page-number">3</span>
+                                <span class="page-number">4</span>
+                                <span class="page-number">5</span>
+                            </span>
+                            <button class="pagination-btn" id="nextPage">
+                                <i class="fas fa-angle-right"></i>
+                            </button>
+                            <button class="pagination-btn" id="lastPage">
+                                <i class="fas fa-angle-double-right"></i>
+                            </button>
+                        </div>
+                        <div class="items-per-page">
+                            <select id="itemsPerPage" class="page-select">
+                                <option value="10">10 per page</option>
+                                <option value="25">25 per page</option>
+                                <option value="50">50 per page</option>
+                                <option value="100">100 per page</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Bulk Actions -->
+                    <div class="bulk-actions" id="bulkActions" style="display: none;">
+                        <div class="bulk-actions-content">
+                            <span id="selectedCount">0</span> records selected
+                            <div class="bulk-buttons">
+                                <button class="bulk-btn" id="bulkApprove">
+                                    <i class="fas fa-check-circle"></i> Mark as Present
+                                </button>
+                                <button class="bulk-btn warning" id="bulkReject">
+                                    <i class="fas fa-times-circle"></i> Mark as Absent
+                                </button>
+                                <button class="bulk-btn info" id="bulkEdit">
+                                    <i class="fas fa-edit"></i> Edit Selected
+                                </button>
+                                <button class="bulk-btn danger" id="bulkDelete">
+                                    <i class="fas fa-trash-alt"></i> Delete Selected
+                                </button>
+                                <button class="bulk-btn secondary" id="clearSelection">
+                                    <i class="fas fa-times"></i> Clear Selection
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Department Summary -->
+                <div class="department-summary">
+                    <h4><i class="fas fa-building"></i> Department-wise Summary</h4>
+                    <div class="department-cards">
+                        <div class="dept-summary-card">
+                            <h5>Research Department</h5>
+                            <div class="dept-stats">
+                                <div class="dept-stat">
+                                    <span class="dept-stat-label">Employees</span>
+                                    <span class="dept-stat-value">25</span>
+                                </div>
+                                <div class="dept-stat">
+                                    <span class="dept-stat-label">Present Today</span>
+                                    <span class="dept-stat-value">22</span>
+                                </div>
+                                <div class="dept-stat">
+                                    <span class="dept-stat-label">Avg Hours</span>
+                                    <span class="dept-stat-value">8.5</span>
+                                </div>
+                            </div>
+                            <div class="dept-attendance-rate">
+                                <span>Attendance Rate: <strong>92%</strong></span>
+                                <div class="dept-progress">
+                                    <div class="progress-fill" style="width: 92%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dept-summary-card">
+                            <h5>Administration</h5>
+                            <div class="dept-stats">
+                                <div class="dept-stat">
+                                    <span class="dept-stat-label">Employees</span>
+                                    <span class="dept-stat-value">18</span>
+                                </div>
+                                <div class="dept-stat">
+                                    <span class="dept-stat-label">Present Today</span>
+                                    <span class="dept-stat-value">16</span>
+                                </div>
+                                <div class="dept-stat">
+                                    <span class="dept-stat-label">Avg Hours</span>
+                                    <span class="dept-stat-value">8.0</span>
+                                </div>
+                            </div>
+                            <div class="dept-attendance-rate">
+                                <span>Attendance Rate: <strong>89%</strong></span>
+                                <div class="dept-progress">
+                                    <div class="progress-fill" style="width: 89%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dept-summary-card">
+                            <h5>Technical</h5>
+                            <div class="dept-stats">
+                                <div class="dept-stat">
+                                    <span class="dept-stat-label">Employees</span>
+                                    <span class="dept-stat-value">22</span>
+                                </div>
+                                <div class="dept-stat">
+                                    <span class="dept-stat-label">Present Today</span>
+                                    <span class="dept-stat-value">20</span>
+                                </div>
+                                <div class="dept-stat">
+                                    <span class="dept-stat-label">Avg Hours</span>
+                                    <span class="dept-stat-value">8.8</span>
+                                </div>
+                            </div>
+                            <div class="dept-attendance-rate">
+                                <span>Attendance Rate: <strong>95%</strong></span>
+                                <div class="dept-progress">
+                                    <div class="progress-fill" style="width: 95%"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -288,38 +914,830 @@
 
             <!-- Reports Section -->
             <div class="reports-section" id="reportsSection" style="display: none;">
-                <h2 class="section-title">
-                    <i class="fas fa-file-alt"></i>
-                    Attendance Reports
-                </h2>
-                <div class="reports-grid">
-                    <div class="report-card">
-                        <i class="fas fa-calendar-week"></i>
-                        <h3>Weekly Report</h3>
-                        <p>Detailed weekly attendance breakdown</p>
-                        <button class="report-btn" data-report="weekly">
-                            <i class="fas fa-eye"></i> View Report
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-file-alt"></i>
+                        Attendance Reports & Analytics
+                    </h2>
+                    <div class="report-period">
+                        <select id="reportPeriod" class="period-select">
+                            <option value="daily">Daily Report</option>
+                            <option value="weekly">Weekly Report</option>
+                            <option value="monthly" selected>Monthly Report</option>
+                            <option value="quarterly">Quarterly Report</option>
+                            <option value="yearly">Yearly Report</option>
+                        </select>
+                        <button class="generate-report-btn">
+                            <i class="fas fa-cogs"></i> Generate Report
                         </button>
                     </div>
-                    <div class="report-card">
-                        <i class="fas fa-calendar-alt"></i>
-                        <h3>Monthly Report</h3>
-                        <p>Monthly attendance summary and analysis</p>
-                        <button class="report-btn" data-report="monthly">
-                            <i class="fas fa-eye"></i> View Report
+                </div>
+
+                <div class="reports-dashboard">
+                    <div class="report-summary">
+                        <div class="summary-card-large">
+                            <div class="summary-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div class="summary-content">
+                                <h4>Attendance Overview</h4>
+                                <div class="summary-stats">
+                                    <div class="summary-stat">
+                                        <span class="stat-label">Total Employees</span>
+                                        <span class="stat-value">85</span>
+                                    </div>
+                                    <div class="summary-stat">
+                                        <span class="stat-label">Average Attendance</span>
+                                        <span class="stat-value">94%</span>
+                                    </div>
+                                    <div class="summary-stat">
+                                        <span class="stat-label">Total Hours</span>
+                                        <span class="stat-value">14,960</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="attendance-distribution">
+                            <h4>Attendance Distribution</h4>
+                            <div class="distribution-chart">
+                                <canvas id="attendanceDistributionChart"></canvas>
+                            </div>
+                            <div class="distribution-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color present"></span>
+                                    <span>Present (72%)</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color late"></span>
+                                    <span>Late (15%)</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color absent"></span>
+                                    <span>Absent (8%)</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color leave"></span>
+                                    <span>Leave (5%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <i class="fas fa-calendar-week"></i>
+                            <h3>Weekly Report</h3>
+                            <p>Detailed weekly attendance breakdown with trends and analysis</p>
+                            <div class="report-actions">
+                                <button class="report-btn" data-report="weekly">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="report-btn secondary" data-report="weekly-download">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <i class="fas fa-calendar-alt"></i>
+                            <h3>Monthly Report</h3>
+                            <p>Monthly attendance summary and performance metrics</p>
+                            <div class="report-actions">
+                                <button class="report-btn" data-report="monthly">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="report-btn secondary" data-report="monthly-download">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Performance Report</h3>
+                            <p>Attendance trends and performance analysis by department</p>
+                            <div class="report-actions">
+                                <button class="report-btn" data-report="performance">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="report-btn secondary" data-report="performance-download">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <i class="fas fa-users"></i>
+                            <h3>Department Report</h3>
+                            <p>Department-wise attendance comparison and analysis</p>
+                            <div class="report-actions">
+                                <button class="report-btn" data-report="department">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="report-btn secondary" data-report="department-download">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <i class="fas fa-user-clock"></i>
+                            <h3>Punctuality Report</h3>
+                            <p>Late arrivals and early departures analysis</p>
+                            <div class="report-actions">
+                                <button class="report-btn" data-report="punctuality">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="report-btn secondary" data-report="punctuality-download">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                        <div class="report-card">
+                            <i class="fas fa-umbrella-beach"></i>
+                            <h3>Leave Analysis</h3>
+                            <p>Leave patterns and utilization across organization</p>
+                            <div class="report-actions">
+                                <button class="report-btn" data-report="leave">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="report-btn secondary" data-report="leave-download">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-section">
+                        <h4><i class="fas fa-chart-bar"></i> Analytics Dashboard</h4>
+                        <div class="analytics-grid">
+                            <div class="analytics-card">
+                                <h5>Attendance Trend</h5>
+                                <div class="trend-chart">
+                                    <canvas id="trendChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="analytics-card">
+                                <h5>Top Performers</h5>
+                                <div class="top-performers">
+                                    <div class="performer">
+                                        <img src="images/avatar1.jpg" alt="Employee" class="performer-avatar">
+                                        <div class="performer-info">
+                                            <h6>Sarah Johnson</h6>
+                                            <p>Research Department</p>
+                                        </div>
+                                        <span class="performer-score">98%</span>
+                                    </div>
+                                    <div class="performer">
+                                        <img src="images/avatar2.jpg" alt="Employee" class="performer-avatar">
+                                        <div class="performer-info">
+                                            <h6>Michael Brown</h6>
+                                            <p>Technical Department</p>
+                                        </div>
+                                        <span class="performer-score">97%</span>
+                                    </div>
+                                    <div class="performer">
+                                        <img src="images/avatar3.jpg" alt="Employee" class="performer-avatar">
+                                        <div class="performer-info">
+                                            <h6>Emily Davis</h6>
+                                            <p>Administration</p>
+                                        </div>
+                                        <span class="performer-score">96%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div class="profile-section" id="profileSection" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-user-circle"></i>
+                        My Profile
+                    </h2>
+                    <button class="edit-profile-btn" id="editProfileBtn">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                </div>
+
+                <div class="profile-container">
+                    <div class="profile-sidebar">
+                        <div class="profile-photo-section">
+                            <div class="profile-photo-large">
+                                <img src="images/staff_avatar.jpeg" alt="Profile Photo" id="profilePhotoLarge">
+                                <div class="photo-upload">
+                                    <input type="file" id="photoUpload" accept="image/*" style="display: none;">
+                                    <button class="upload-btn" id="uploadPhotoBtn">
+                                        <i class="fas fa-camera"></i> Change Photo
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="profile-basic-info">
+                                <h3 id="profileName">Madueke Gerald</h3>
+                                <p class="profile-position">Senior Research Analyst</p>
+                                <p class="profile-department">Ministry of Science & Technology</p>
+                                <div class="profile-status">
+                                    <span class="status-dot active"></span>
+                                    <span>Active Employee</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <i class="fas fa-calendar-check"></i>
+                                <div class="profile-stat-info">
+                                    <span class="profile-stat-value">94%</span>
+                                    <span class="profile-stat-label">Attendance Rate</span>
+                                </div>
+                            </div>
+                            <div class="profile-stat">
+                                <i class="fas fa-clock"></i>
+                                <div class="profile-stat-info">
+                                    <span class="profile-stat-value">8.2</span>
+                                    <span class="profile-stat-label">Avg Daily Hours</span>
+                                </div>
+                            </div>
+                            <div class="profile-stat">
+                                <i class="fas fa-award"></i>
+                                <div class="profile-stat-info">
+                                    <span class="profile-stat-value">4</span>
+                                    <span class="profile-stat-label">Years Service</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-content">
+                        <div class="profile-tabs">
+                            <button class="profile-tab active" data-tab="personal">Personal Information</button>
+                            <button class="profile-tab" data-tab="employment">Employment Details</button>
+                            <button class="profile-tab" data-tab="emergency">Emergency Contact</button>
+                            <button class="profile-tab" data-tab="documents">Documents</button>
+                            <button class="profile-tab" data-tab="settings">Account Settings</button>
+                        </div>
+
+                        <div class="profile-tab-content">
+                            <!-- Personal Information Tab -->
+                            <div class="tab-pane active" id="personalTab">
+                                <div class="info-section">
+                                    <h4>Basic Information</h4>
+                                    <div class="info-grid">
+                                        <div class="info-item">
+                                            <label>Full Name</label>
+                                            <p id="infoFullName">Madueke Gerald</p>
+                                        </div>
+                                        <div class="info-item">
+                                            <label>Date of Birth</label>
+                                            <p id="infoDOB">March 15, 1985</p>
+                                        </div>
+                                        <div class="info-item">
+                                            <label>Gender</label>
+                                            <p id="infoGender">Male</p>
+                                        </div>
+                                        <div class="info-item">
+                                            <label>Nationality</label>
+                                            <p id="infoNationality">Nigerian</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="info-section">
+                                    <h4>Contact Information</h4>
+                                    <div class="info-grid">
+                                        <div class="info-item">
+                                            <label>Email Address</label>
+                                            <p id="infoEmail">gerald.madueke@ministry.gov</p>
+                                        </div>
+                                        <div class="info-item">
+                                            <label>Phone Number</label>
+                                            <p id="infoPhone">+234 801 234 5678</p>
+                                        </div>
+                                        <div class="info-item">
+                                            <label>Alternate Phone</label>
+                                            <p id="infoAltPhone">+234 802 345 6789</p>
+                                        </div>
+                                        <div class="info-item">
+                                            <label>Residential Address</label>
+                                            <p id="infoAddress">Plot 123, Garki District, Abuja, Nigeria</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Employment Details Tab -->
+                            <div class="tab-pane" id="employmentTab">
+                                <div class="info-section">
+                                    <h4>Employment Information</h4>
+                                    <div class="info-grid">
+                                        <div class="info-item">
+                                            <label>Employee ID</label>
+                                            <p id="infoEmployeeID">EMP-001234</p>
+                                        </div>
+                                        <div class="info-item">
+                                            <label>Department</label>
+                                            <p id="infoDepartment">Research & Development</p>
+                                        </div>
+                                        <div class="info-item">
+                                            <label>Designation</label>
+                                            <p id="infoDesignation">Senior Research Analyst</p>
+                                        </div>
+                                        <div class="info-item">
+                                            <label>Reporting Manager</label>
+                                            <p id="infoManager">Dr. Adebayo Williams</p>
+                                        </div>
+                                        <div class="info-item">
+                                            <label>Date of Joining</label>
+                                            <p id="infoJoinDate">June 15, 2021</p>
+                                        </div>
+                                        <div class="info-item">
+                                            <label>Employment Type</label>
+                                            <p id="infoEmpType">Permanent Full-time</p>
+                                        </div>
+                                        <div class="info-item">
+                                            <label>Work Schedule</label>
+                                            <p id="infoSchedule">Monday - Friday, 8:30 AM - 5:30 PM</p>
+                                        </div>
+                                        <div class="info-item">
+                                            <label>Office Location</label>
+                                            <p id="infoLocation">Ministry Headquarters, Abuja</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="info-section">
+                                    <h4>Leave Balance</h4>
+                                    <div class="leave-balance">
+                                        <div class="leave-type">
+                                            <span class="leave-name">Annual Leave</span>
+                                            <div class="leave-progress">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 60%"></div>
+                                                </div>
+                                                <span class="leave-count">12/20 days</span>
+                                            </div>
+                                        </div>
+                                        <div class="leave-type">
+                                            <span class="leave-name">Sick Leave</span>
+                                            <div class="leave-progress">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 30%"></div>
+                                                </div>
+                                                <span class="leave-count">3/10 days</span>
+                                            </div>
+                                        </div>
+                                        <div class="leave-type">
+                                            <span class="leave-name">Casual Leave</span>
+                                            <div class="leave-progress">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 75%"></div>
+                                                </div>
+                                                <span class="leave-count">6/8 days</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Documents Tab -->
+                            <div class="tab-pane" id="documentsTab">
+                                <div class="documents-section">
+                                    <h4>Employee Documents</h4>
+                                    <div class="documents-grid">
+                                        <div class="document-card">
+                                            <i class="fas fa-file-pdf document-icon"></i>
+                                            <div class="document-info">
+                                                <h5>Employment Contract</h5>
+                                                <p>Signed: June 15, 2021</p>
+                                            </div>
+                                            <button class="document-action">
+                                                <i class="fas fa-download"></i>
+                                            </button>
+                                        </div>
+                                        <div class="document-card">
+                                            <i class="fas fa-id-card document-icon"></i>
+                                            <div class="document-info">
+                                                <h5>ID Card</h5>
+                                                <p>Valid until: Dec 31, 2026</p>
+                                            </div>
+                                            <button class="document-action">
+                                                <i class="fas fa-download"></i>
+                                            </button>
+                                        </div>
+                                        <div class="document-card">
+                                            <i class="fas fa-graduation-cap document-icon"></i>
+                                            <div class="document-info">
+                                                <h5>Educational Certificates</h5>
+                                                <p>Last updated: Jan 15, 2021</p>
+                                            </div>
+                                            <button class="document-action">
+                                                <i class="fas fa-download"></i>
+                                            </button>
+                                        </div>
+                                        <div class="document-card">
+                                            <i class="fas fa-file-medical document-icon"></i>
+                                            <div class="document-info">
+                                                <h5>Medical Records</h5>
+                                                <p>Last checkup: Nov 30, 2025</p>
+                                            </div>
+                                            <button class="document-action">
+                                                <i class="fas fa-download"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div class="settings-section" id="settingsSection" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </h2>
+                </div>
+
+                <div class="settings-container">
+                    <div class="settings-sidebar">
+                        <div class="settings-nav">
+                            <button class="settings-nav-item active" data-settings="account">
+                                <i class="fas fa-user-cog"></i> Account Settings
+                            </button>
+                            <button class="settings-nav-item" data-settings="notifications">
+                                <i class="fas fa-bell"></i> Notifications
+                            </button>
+                            <button class="settings-nav-item" data-settings="security">
+                                <i class="fas fa-shield-alt"></i> Security
+                            </button>
+                            <button class="settings-nav-item" data-settings="privacy">
+                                <i class="fas fa-lock"></i> Privacy
+                            </button>
+                            <button class="settings-nav-item" data-settings="preferences">
+                                <i class="fas fa-sliders-h"></i> Preferences
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="settings-content">
+                        <!-- Account Settings -->
+                        <div class="settings-pane active" id="accountSettings">
+                            <h3>Account Information</h3>
+                            <form class="settings-form" id="accountForm">
+                                <div class="form-group">
+                                    <label for="settingsEmail">Email Address</label>
+                                    <input type="email" id="settingsEmail" class="form-control" value="gerald.madueke@ministry.gov">
+                                </div>
+                                <div class="form-group">
+                                    <label for="settingsPhone">Phone Number</label>
+                                    <input type="tel" id="settingsPhone" class="form-control" value="+2348012345678">
+                                </div>
+                                <div class="form-group">
+                                    <label for="settingsLanguage">Language</label>
+                                    <select id="settingsLanguage" class="form-control">
+                                        <option value="en">English</option>
+                                        <option value="fr">French</option>
+                                        <option value="es">Spanish</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="settingsTimezone">Time Zone</label>
+                                    <select id="settingsTimezone" class="form-control">
+                                        <option value="Africa/Lagos">West Africa Time (WAT)</option>
+                                        <option value="UTC">UTC</option>
+                                        <option value="America/New_York">Eastern Time</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="save-settings-btn">Save Changes</button>
+                            </form>
+                        </div>
+
+                        <!-- Notification Settings -->
+                        <div class="settings-pane" id="notificationSettings">
+                            <h3>Notification Preferences</h3>
+                            <div class="notification-settings">
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h5>Attendance Reminders</h5>
+                                        <p>Get reminders for check-in and check-out</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h5>Leave Notifications</h5>
+                                        <p>Notifications about leave requests and approvals</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h5>Report Updates</h5>
+                                        <p>Get notified when new reports are available</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="setting-info">
+                                        <h5>System Alerts</h5>
+                                        <p>Important system updates and maintenance alerts</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <button class="save-settings-btn">Save Preferences</button>
+                            </div>
+                        </div>
+
+                        <!-- Security Settings -->
+                        <div class="settings-pane" id="securitySettings">
+                            <h3>Security Settings</h3>
+                            <div class="security-settings">
+                                <div class="security-item">
+                                    <h5>Change Password</h5>
+                                    <form class="password-form" id="passwordForm">
+                                        <div class="form-group">
+                                            <label for="currentPassword">Current Password</label>
+                                            <input type="password" id="currentPassword" class="form-control">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="newPassword">New Password</label>
+                                            <input type="password" id="newPassword" class="form-control">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="confirmPassword">Confirm New Password</label>
+                                            <input type="password" id="confirmPassword" class="form-control">
+                                        </div>
+                                        <button type="submit" class="change-password-btn">Change Password</button>
+                                    </form>
+                                </div>
+                                <div class="security-item">
+                                    <h5>Two-Factor Authentication</h5>
+                                    <p>Add an extra layer of security to your account</p>
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                    <span class="status-text">Currently disabled</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Center -->
+            <div class="help-section" id="helpSection" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-question-circle"></i>
+                        Help Center
+                    </h2>
+                </div>
+
+                <div class="help-container">
+                    <div class="help-search">
+                        <input type="text" placeholder="Search for help..." class="help-search-input">
+                        <button class="help-search-btn">
+                            <i class="fas fa-search"></i>
                         </button>
                     </div>
-                    <div class="report-card">
-                        <i class="fas fa-chart-line"></i>
-                        <h3>Performance Report</h3>
-                        <p>Attendance trends and performance metrics</p>
-                        <button class="report-btn" data-report="performance">
-                            <i class="fas fa-eye"></i> View Report
-                        </button>
+
+                    <div class="help-categories">
+                        <div class="help-category">
+                            <i class="fas fa-calendar-check"></i>
+                            <h4>Attendance</h4>
+                            <p>Learn how to manage your attendance records</p>
+                        </div>
+                        <div class="help-category">
+                            <i class="fas fa-file-alt"></i>
+                            <h4>Reports</h4>
+                            <p>Understand how to generate and read reports</p>
+                        </div>
+                        <div class="help-category">
+                            <i class="fas fa-user"></i>
+                            <h4>Profile</h4>
+                            <p>Manage your personal and employment information</p>
+                        </div>
+                        <div class="help-category">
+                            <i class="fas fa-cog"></i>
+                            <h4>Settings</h4>
+                            <p>Customize your account preferences</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-section">
+                        <h3>Frequently Asked Questions</h3>
+                        <div class="faq-list">
+                            <div class="faq-item">
+                                <h5>How do I check in/out?</h5>
+                                <p>Use the check-in/out buttons on your dashboard or use the mobile app with geolocation enabled.</p>
+                            </div>
+                            <div class="faq-item">
+                                <h5>How can I apply for leave?</h5>
+                                <p>Navigate to the Attendance section and use the "Apply Leave" button to submit your request.</p>
+                            </div>
+                            <div class="faq-item">
+                                <h5>Where can I view my attendance reports?</h5>
+                                <p>All your attendance reports are available in the Reports section with various filters and export options.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </main>
+    </div>
+
+    <!-- Add Attendance Modal -->
+    <div class="modal" id="addAttendanceModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Add Attendance Record</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="attendanceForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="employeeSelect">Employee</label>
+                            <select id="employeeSelect" class="form-control" required>
+                                <option value="">Select Employee</option>
+                                <!-- Options will be populated dynamically -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="attendanceDate">Date</label>
+                            <input type="date" id="attendanceDate" class="form-control" required value="2025-12-19">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="timeIn">Time In</label>
+                            <input type="time" id="timeInInput" class="form-control" value="08:45">
+                        </div>
+                        <div class="form-group">
+                            <label for="timeOut">Time Out</label>
+                            <input type="time" id="timeOutInput" class="form-control" value="17:30">
+                        </div>
+                        <div class="form-group">
+                            <label for="totalHours">Total Hours</label>
+                            <input type="number" id="totalHoursInput" class="form-control" step="0.25" value="8.75" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="statusSelect">Status</label>
+                            <select id="statusSelect" class="form-control" required>
+                                <option value="present">Present</option>
+                                <option value="late">Late Arrival</option>
+                                <option value="half-day">Half Day</option>
+                                <option value="absent">Absent</option>
+                                <option value="leave">Leave</option>
+                                <option value="holiday">Holiday</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="departmentSelect">Department</label>
+                            <select id="departmentSelect" class="form-control">
+                                <option value="research">Research</option>
+                                <option value="administration">Administration</option>
+                                <option value="technical">Technical</option>
+                                <option value="support">Support</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="remarks">Remarks</label>
+                        <textarea id="remarks" class="form-control" rows="3" placeholder="Add any remarks or notes..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelAdd">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Record</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Apply Leave Modal -->
+    <div class="modal" id="applyLeaveModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-umbrella-beach"></i> Apply for Leave</h3>
+                <button class="modal-close" id="closeLeaveModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="leaveForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="leaveType">Leave Type</label>
+                            <select id="leaveType" class="form-control" required>
+                                <option value="">Select Leave Type</option>
+                                <option value="annual">Annual Leave</option>
+                                <option value="sick">Sick Leave</option>
+                                <option value="casual">Casual Leave</option>
+                                <option value="maternity">Maternity Leave</option>
+                                <option value="paternity">Paternity Leave</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="leaveDuration">Duration</label>
+                            <select id="leaveDuration" class="form-control" required>
+                                <option value="">Select Duration</option>
+                                <option value="full-day">Full Day</option>
+                                <option value="half-day">Half Day</option>
+                                <option value="multiple">Multiple Days</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="leaveStart">Start Date</label>
+                            <input type="date" id="leaveStart" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="leaveEnd">End Date</label>
+                            <input type="date" id="leaveEnd" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="leaveReason">Reason for Leave</label>
+                        <textarea id="leaveReason" class="form-control" rows="3" placeholder="Please specify the reason for your leave..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactDuringLeave">Contact During Leave</label>
+                        <input type="text" id="contactDuringLeave" class="form-control" placeholder="Emergency contact number">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelLeave">Cancel</button>
+                        <button type="submit" class="btn-primary">Submit Leave Request</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Check In/Out Modal -->
+    <div class="modal" id="checkInModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-sign-in-alt"></i> Check In</h3>
+                <button class="modal-close" id="closeCheckInModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="check-in-info">
+                    <div class="location-display">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="location-details">
+                            <h4>Current Location</h4>
+                            <p id="currentLocation">Ministry Headquarters, Abuja</p>
+                            <small>Location accuracy: High</small>
+                        </div>
+                    </div>
+                    
+                    <div class="time-display">
+                        <i class="fas fa-clock"></i>
+                        <div class="time-details">
+                            <h4>Current Time</h4>
+                            <p id="currentTime">08:45:30 AM</p>
+                            <small id="currentDateDisplay">Wednesday, December 19, 2025</small>
+                        </div>
+                    </div>
+                    
+                    <div class="check-in-notes">
+                        <label for="checkInNotes">Additional Notes (Optional)</label>
+                        <textarea id="checkInNotes" class="form-control" rows="2" placeholder="Any additional notes..."></textarea>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button class="btn-secondary" id="cancelCheckIn">Cancel</button>
+                        <button class="btn-primary" id="confirmCheckIn">Confirm Check In</button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Footer -->
@@ -327,15 +1745,23 @@
         <div class="footer-content">
             <div class="footer-info">
                 <img src="images/Biotrack2.png" alt="BioTrack Logo" class="footer-logo">
-                <span class="footer-brand">BioTrack Attendance System</span>
+                <div class="footer-brand-info">
+                    <span class="footer-brand">BioTrack Attendance System</span>
+                    <span class="footer-version">Version 3.2.1</span>
+                </div>
             </div>
             <div class="footer-links">
-                <a href="#"><i class="fas fa-question-circle"></i> Help</a>
-                <a href="#"><i class="fas fa-shield-alt"></i> Privacy</a>
-                <a href="#"><i class="fas fa-file-contract"></i> Terms</a>
+                <a href="#"><i class="fas fa-question-circle"></i> Help Center</a>
+                <a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+                <a href="#"><i class="fas fa-file-contract"></i> Terms of Service</a>
+                <a href="#"><i class="fas fa-envelope"></i> Contact Support</a>
             </div>
             <div class="footer-copyright">
-                © 2025 BioTrack. All rights reserved. | Last sync: <span id="lastSyncTime">Today, 5:30 PM</span>
+                © 2025 BioTrack. All rights reserved. | 
+                <span id="connectionStatus" class="connected">
+                    <i class="fas fa-wifi"></i> Connected
+                </span> | 
+                Last sync: <span id="lastSyncTime">Today, 5:30 PM</span>
             </div>
         </div>
     </footer>

@@ -12,6 +12,15 @@
     />
   </head>
   <body>
+    <!-- Floating Particles -->
+    <div class="particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+
     <div class="login-container">
       <div class="header">
         <h1 class="page-title">Staff Login</h1>
@@ -59,15 +68,26 @@
 
             <div class="organization-details">
               <div class="form-group">
-                <label for="lga">LGA</label>
+                <label for="lga">LGA (Local Government Area)</label>
                 <div class="select-wrapper">
                   <select id="lga" required>
                     <option value="" disabled selected>Select LGA</option>
-                    <option value="lga1">LGA 1 - Central District</option>
-                    <option value="lga2">LGA 2 - North District</option>
-                    <option value="lga3">LGA 3 - South District</option>
-                    <option value="lga4">LGA 4 - East District</option>
-                    <option value="lga5">LGA 5 - West District</option>
+                    <option value="aba-north">Aba North</option>
+                    <option value="aba-south">Aba South</option>
+                    <option value="arochukwu">Arochukwu</option>
+                    <option value="bende">Bende</option>
+                    <option value="ikwuano">Ikwuano</option>
+                    <option value="isiala-ngwa-north">Isiala Ngwa North</option>
+                    <option value="isiala-ngwa-south">Isiala Ngwa South</option>
+                    <option value="isukwuato">Isuikwuato</option>
+                    <option value="obioma-ngwa">Obioma Ngwa</option>
+                    <option value="ohafia">Ohafia</option>
+                    <option value="osisioma">Osisioma Ngwa</option>
+                    <option value="ugwunagbo">Ugwunagbo</option>
+                    <option value="ukwa-east">Ukwa East</option>
+                    <option value="ukwa-west">Ukwa West</option>
+                    <option value="umuahia-north">Umuahia North</option>
+                    <option value="umuahia-south">Umuahia South</option>
                   </select>
                   <i class="fas fa-chevron-down"></i>
                 </div>
@@ -81,9 +101,11 @@
                     <option value="health">Ministry of Health</option>
                     <option value="agriculture">Ministry of Agriculture</option>
                     <option value="environment">Ministry of Environment</option>
-                    <option value="science">
-                      Ministry of Science & Technology
-                    </option>
+                    <option value="science-tech">Ministry of Science & Technology</option>
+                    <option value="education">Ministry of Education</option>
+                    <option value="finance">Ministry of Finance</option>
+                    <option value="works">Ministry of Works</option>
+                    <option value="women-affairs">Ministry of Women Affairs</option>
                   </select>
                   <i class="fas fa-chevron-down"></i>
                 </div>
@@ -93,27 +115,39 @@
                 <label for="department">Department</label>
                 <div class="select-wrapper">
                   <select id="department" required>
-                    <option value="" disabled selected>
-                      Select Department
-                    </option>
-                    <option value="research">Research & Development</option>
-                    <option value="field">Field Operations</option>
-                    <option value="lab">Laboratory Services</option>
-                    <option value="data">Data Management</option>
+                    <option value="" disabled selected>Select Department</option>
+                    <option value="public-health">Public Health</option>
+                    <option value="disease-control">Disease Control</option>
+                    <option value="hospital-services">Hospital Services</option>
+                    <option value="medical-lab-services">Medical Laboratory Services</option>
+                    <option value="epidemiology">Epidemiology</option>
+                    <option value="food-safety">Food Safety</option>
+                    <option value="environmental-health">Environmental Health</option>
+                    <option value="health-education">Health Education</option>
+                    <option value="planning-research">Planning, Research & Statistics</option>
+                    <option value="finance-admin">Finance & Administration</option>
                   </select>
                   <i class="fas fa-chevron-down"></i>
                 </div>
               </div>
 
               <div class="form-group">
-                <label for="office">Office</label>
+                <label for="office">Office/Unit</label>
                 <div class="select-wrapper">
                   <select id="office" required>
                     <option value="" disabled selected>Select Office</option>
-                    <option value="main">Main Office</option>
-                    <option value="branch1">Branch Office 1</option>
-                    <option value="branch2">Branch Office 2</option>
-                    <option value="regional">Regional Office</option>
+                    <option value="ministry-hq">Ministry Headquarters</option>
+                    <option value="lga-health-office">LGA Health Office</option>
+                    <option value="central-medical-lab">Central Medical Laboratory</option>
+                    <option value="public-health-lab">Public Health Laboratory</option>
+                    <option value="epidemiology-unit">Epidemiology Unit</option>
+                    <option value="disease-surveillance">Disease Surveillance Unit</option>
+                    <option value="immunization-unit">Immunization Unit</option>
+                    <option value="maternal-child-health">Maternal & Child Health Unit</option>
+                    <option value="environmental-health-unit">Environmental Health Unit</option>
+                    <option value="health-records">Health Records Unit</option>
+                    <option value="regional-office">Regional Office</option>
+                    <option value="field-office">Field Office</option>
                   </select>
                   <i class="fas fa-chevron-down"></i>
                 </div>
@@ -134,7 +168,7 @@
           </div>
 
           <div class="back-to-home">
-            <a href="welcome.html" id="backToWelcome"
+            <a href="index.html" id="backToWelcome"
               ><i class="fas fa-arrow-left"></i> Back to Welcome Page</a
             >
           </div>

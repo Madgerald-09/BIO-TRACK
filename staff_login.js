@@ -1,4 +1,4 @@
-// static/staff_login.js
+// static/staff_login.js - Simplified version without strict validation
 document.addEventListener('DOMContentLoaded', function() {
     // Form elements
     const staffLoginForm = document.getElementById('staffLoginForm');
@@ -28,17 +28,8 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Create notification element
         const notification = document.createElement('div');
-        notification.className = 'notification';
+        notification.className = `notification ${type}`;
         notification.textContent = message;
-        
-        // Set color based on type
-        if (type === 'error') {
-            notification.style.backgroundColor = '#e74c3c';
-        } else if (type === 'warning') {
-            notification.style.backgroundColor = '#f39c12';
-        } else {
-            notification.style.backgroundColor = '#2ecc71';
-        }
         
         // Add to container
         notificationContainer.appendChild(notification);
@@ -50,44 +41,50 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 5000);
     }
 
-    // Form validation
+    // Form validation - SIMPLIFIED
     function validateForm() {
         let isValid = true;
+        let errorMessage = '';
         
+        // Only check if fields are filled, no email format validation
         if (!staffUsername.value.trim()) {
-            showNotification('Please enter your username', 'error');
+            errorMessage = 'Please enter your username';
             isValid = false;
         }
         
         if (!staffPassword.value) {
-            showNotification('Please enter your password', 'error');
+            errorMessage = 'Please enter your password';
             isValid = false;
         }
         
-        if (lgaSelect.value === '' || lgaSelect.value === null) {
-            showNotification('Please select your LGA', 'error');
+        if (!lgaSelect.value) {
+            errorMessage = 'Please select your LGA (Local Government Area)';
             isValid = false;
         }
         
-        if (ministrySelect.value === '' || ministrySelect.value === null) {
-            showNotification('Please select your Ministry', 'error');
+        if (!ministrySelect.value) {
+            errorMessage = 'Please select your Ministry';
             isValid = false;
         }
         
-        if (departmentSelect.value === '' || departmentSelect.value === null) {
-            showNotification('Please select your Department', 'error');
+        if (!departmentSelect.value) {
+            errorMessage = 'Please select your Department';
             isValid = false;
         }
         
-        if (officeSelect.value === '' || officeSelect.value === null) {
-            showNotification('Please select your Office', 'error');
+        if (!officeSelect.value) {
+            errorMessage = 'Please select your Office/Unit';
             isValid = false;
+        }
+        
+        if (!isValid) {
+            showNotification(errorMessage, 'error');
         }
         
         return isValid;
     }
 
-    // Form submission
+    // Form submission - SIMPLIFIED
     staffLoginForm.addEventListener('submit', function(event) {
         event.preventDefault();
         
@@ -95,59 +92,72 @@ document.addEventListener('DOMContentLoaded', function() {
             // Show loading state
             staffSignInBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing In...';
             staffSignInBtn.disabled = true;
+            staffSignInBtn.classList.add('loading');
             
-            // Simulate API call
+            // Simulate API call delay
             setTimeout(() => {
-                // In a real application, you would make an API call to your Django backend
-                console.log('Staff Login Data:', {
-                    username: staffUsername.value,
-                    password: staffPassword.value,
-                    lga: lgaSelect.value,
-                    ministry: ministrySelect.value,
-                    department: departmentSelect.value,
-                    office: officeSelect.value
-                });
+                // Create user data object
+                const userData = {
+                    username: staffUsername.value.trim(),
+                    lga: lgaSelect.options[lgaSelect.selectedIndex].text,
+                    ministry: ministrySelect.options[ministrySelect.selectedIndex].text,
+                    department: departmentSelect.options[departmentSelect.selectedIndex].text,
+                    office: officeSelect.options[officeSelect.selectedIndex].text,
+                    loginTime: new Date().toLocaleString(),
+                    isAuthenticated: true
+                };
                 
-                showNotification('Login successful! Redirecting to dashboard...');
-
+                // Log the data (for debugging)
+                console.log('Staff Login Data:', userData);
+                
+                // Store user data in localStorage for dashboard access
+                localStorage.setItem('staffUserData', JSON.stringify(userData));
+                
+                // Show success message
+                showNotification(`Welcome back, ${userData.username}!`, 'success');
+                
                 // Reset button
-                staffSignInBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
-                staffSignInBtn.disabled = false;
-
-                // Redirect to staff dashboard after 1.5 seconds
                 setTimeout(() => {
+                    staffSignInBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+                    staffSignInBtn.disabled = false;
+                    staffSignInBtn.classList.remove('loading');
+                    
+                    // REDIRECT TO STAFF DASHBOARD
                     window.location.href = 'staff_dashboard.html';
                 }, 1500);
             }, 2000);
         }
     });
 
-    // Forgot password functionality
+    // Forgot password functionality - SIMPLIFIED
     forgotPasswordLink.addEventListener('click', function(event) {
         event.preventDefault();
         
         if (staffUsername.value.trim()) {
-            showNotification(`Password reset link sent to ${staffUsername.value}@biotrack.org`, 'warning');
+            showNotification(`Password reset instructions sent to your registered email`, 'warning');
         } else {
             showNotification('Please enter your username first', 'error');
             staffUsername.focus();
         }
     });
 
-    // Form field validation on blur
+    // Form field validation on blur - SIMPLIFIED
     const formInputs = [staffUsername, staffPassword, lgaSelect, ministrySelect, departmentSelect, officeSelect];
     
     formInputs.forEach(input => {
         input.addEventListener('blur', function() {
             if (this.value.trim() === '' && this.hasAttribute('required')) {
                 this.style.borderColor = '#e74c3c';
+                this.style.boxShadow = '0 0 0 2px rgba(231, 76, 60, 0.2)';
             } else {
                 this.style.borderColor = '#e0e6ed';
+                this.style.boxShadow = 'none';
             }
         });
         
         input.addEventListener('focus', function() {
             this.style.borderColor = '#3498db';
+            this.style.boxShadow = '0 0 0 2px rgba(52, 152, 219, 0.2)';
         });
     });
 
@@ -157,9 +167,58 @@ document.addEventListener('DOMContentLoaded', function() {
         select.addEventListener('change', function() {
             if (this.value) {
                 this.style.color = '#2c3e50';
+                this.style.borderColor = '#3498db';
+            }
+        });
+        
+        // Add hover effect
+        select.addEventListener('mouseenter', function() {
+            this.style.boxShadow = '0 0 0 2px rgba(52, 152, 219, 0.1)';
+        });
+        
+        select.addEventListener('mouseleave', function() {
+            if (!this.matches(':focus')) {
+                this.style.boxShadow = 'none';
             }
         });
     });
 
-    console.log('Staff Login Page Loaded');
+    // Add shake animation for errors
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+    `;
+    document.head.appendChild(style);
+
+    // Demo credentials suggestion (optional, not strict)
+    setTimeout(() => {
+        // Optional: Show a demo suggestion (can be removed)
+        if (!staffUsername.value && !staffPassword.value) {
+            showNotification('Tip: Enter your username and password to login', 'warning');
+        }
+    }, 3000);
+
+    // Auto-fill demo credentials on double-click for testing
+    staffUsername.addEventListener('dblclick', function() {
+        this.value = 'staff123';
+        staffPassword.value = 'password123';
+        lgaSelect.value = 'umuahia-north';
+        ministrySelect.value = 'health';
+        departmentSelect.value = 'public-health';
+        officeSelect.value = 'lga-health-office';
+        
+        // Trigger change events
+        lgaSelect.dispatchEvent(new Event('change'));
+        ministrySelect.dispatchEvent(new Event('change'));
+        departmentSelect.dispatchEvent(new Event('change'));
+        officeSelect.dispatchEvent(new Event('change'));
+        
+        showNotification('Credentials filled. Click Sign In to continue.', 'success');
+    });
+
+    console.log('BioTrack Staff Login Page Loaded');
 });

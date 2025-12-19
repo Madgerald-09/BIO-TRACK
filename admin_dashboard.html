@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System - Employees</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .logo i {
+            font-size: 24px;
+            margin-right: 10px;
+            color: #3498db;
+        }
+        
+        .logo h2 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .nav-menu {
+            list-style: none;
+        }
+        
+        .nav-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-item.active {
+            background-color: #3498db;
+            border-left: 4px solid #fff;
+        }
+        
+        .nav-item i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            margin-left: 250px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 24px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .user-info span {
+            margin-right: 15px;
+        }
+        
+        .notification-icon {
+            position: relative;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+        
+        /* Page Actions */
+        .page-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 15px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-secondary {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #dde4e6;
+        }
+        
+        .btn i {
+            margin-right: 5px;
+        }
+        
+        /* Search and Filter */
+        .search-filter-container {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .search-box {
+            position: relative;
+            width: 300px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+        }
+        
+        .filter-dropdown {
+            position: relative;
+        }
+        
+        .filter-btn {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+        
+        .filter-btn i {
+            margin-right: 5px;
+        }
+        
+        /* Employee Table */
+        .employee-table-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background-color: #f8f9fa;
+        }
+        
+        th {
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-top: 1px solid #eee;
+            font-size: 14px;
+        }
+        
+        .employee-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .employee-info img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .employee-name {
+            font-weight: 500;
+        }
+        
+        .employee-position {
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-badge.active {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+        }
+        
+        .status-badge.inactive {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+        }
+        
+        .status-badge.on-leave {
+            background-color: rgba(243, 156, 18, 0.1);
+            color: #f39c12;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #7f8c8d;
+            padding: 5px;
+        }
+        
+        .action-btn:hover {
+            color: #3498db;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .pagination-info {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        .pagination-controls {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .page-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+            background-color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .page-btn:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .page-btn.active {
+            background-color: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+            }
+            
+            .logo h2, .nav-item span {
+                display: none;
+            }
+            
+            .main-content {
+                margin-left: 70px;
+            }
+            
+            .search-box {
+                width: 200px;
+            }
+            
+            .page-actions {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .search-filter-container {
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-users"></i>
+                <h2>Employee System</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item" onclick="navigateTo('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Admin Dashboard</span>
+                </li>
+                <li class="nav-item active" onclick="navigateTo('employees')">
+                    <i class="fas fa-users"></i>
+                    <span>Employees</span>
+                </li>
+                <li class="nav-item" onclick="navigateTo('attendance')">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Attendance</span>
+                </li>
+                <li class="nav-item" onclick="navigateTo('reports')">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </li>
+                <li class="nav-item" onclick="navigateTo('analytics')">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Analytics</span>
+                </li>
+                <li class="nav-item" onclick="navigateTo('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Employee Management</h1>
+                <div class="user-info">
+                    <div class="notification-icon" onclick="toggleNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <img src="https://picsum.photos/seed/user1/40/40.jpg" alt="User">
+                    <span>Admin User</span>
+                </div>
+            </div>
+            
+            <!-- Page Actions -->
+            <div class="page-actions">
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="openAddEmployeeModal()">
+                        <i class="fas fa-plus"></i>
+                        Add Employee
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportEmployees()">
+                        <i class="fas fa-download"></i>
+                        Export
+                    </button>
+                    <button class="btn btn-secondary" onclick="importEmployees()">
+                        <i class="fas fa-upload"></i>
+                        Import
+                    </button>
+                </div>
+                
+                <div class="search-filter-container">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search employees..." onkeyup="filterEmployees()">
+                    </div>
+                    <div class="filter-dropdown">
+                        <button class="filter-btn" onclick="toggleFilterOptions()">
+                            <i class="fas fa-filter"></i>
+                            Filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Employee Table -->
+            <div class="employee-table-container">
+                <table id="employeeTable">
+                    <thead>
+                        <tr>
+                            <th>
+                                <input type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+                            </th>
+                            <th>Employee</th>
+                            <th>ID</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <input type="checkbox" class="employee-checkbox">
+                            </td>
+                            <td>
+                                <div class="employee-info">
+                                    <img src="https://picsum.photos/seed/employee1/36/36.jpg" alt="Employee">
+                                    <div>
+                                        <div class="employee-name">Aisha Musa</div>
+                                        <div class="employee-position">Senior Medical Officer</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>EMP-001</td>
+                            <td>aisha.musa@health.gov</td>
+                            <td>+234-802-345-6789</td>
+                            <td>Medical Services</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn" onclick="viewEmployee('EMP-001')"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn" onclick="editEmployee('EMP-001')"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn" onclick="deleteEmployee('EMP-001')"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input type="checkbox" class="employee-checkbox">
+                            </td>
+                            <td>
+                                <div class="employee-info">
+                                    <img src="https://picsum.photos/seed/employee2/36/36.jpg" alt="Employee">
+                                    <div>
+                                        <div class="employee-name">Chidrew Eze</div>
+                                        <div class="employee-position">Curriculum Specialist</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>EMP-002</td>
+                            <td>chidrew.eze@education.gov</td>
+                            <td>+234-803-456-7890</td>
+                            <td>Curriculum Development</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn" onclick="viewEmployee('EMP-002')"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn" onclick="editEmployee('EMP-002')"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn" onclick="deleteEmployee('EMP-002')"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input type="checkbox" class="employee-checkbox">
+                            </td>
+                            <td>
+                                <div class="employee-info">
+                                    <img src="https://picsum.photos/seed/employee3/36/36.jpg" alt="Employee">
+                                    <div>
+                                        <div class="employee-name">Fatima Abdullah</div>
+                                        <div class="employee-position">Budget Analyst</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>EMP-003</td>
+                            <td>fatima.abdullah@finance.gov</td>
+                            <td>+234-804-567-8901</td>
+                            <td>Budget Planning</td>
+                            <td><span class="status-badge on-leave">On Leave</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn" onclick="viewEmployee('EMP-003')"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn" onclick="editEmployee('EMP-003')"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn" onclick="deleteEmployee('EMP-003')"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input type="checkbox" class="employee-checkbox">
+                            </td>
+                            <td>
+                                <div class="employee-info">
+                                    <img src="https://picsum.photos/seed/employee4/36/36.jpg" alt="Employee">
+                                    <div>
+                                        <div class="employee-name">Samuel Okafor</div>
+                                        <div class="employee-position">Senior Developer</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>EMP-004</td>
+                            <td>samuel.okafor@tech.gov</td>
+                            <td>+234-805-678-9012</td>
+                            <td>Software Development</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn" onclick="viewEmployee('EMP-004')"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn" onclick="editEmployee('EMP-004')"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn" onclick="deleteEmployee('EMP-004')"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input type="checkbox" class="employee-checkbox">
+                            </td>
+                            <td>
+                                <div class="employee-info">
+                                    <img src="https://picsum.photos/seed/employee5/36/36.jpg" alt="Employee">
+                                    <div>
+                                        <div class="employee-name">Mariam Johnson</div>
+                                        <div class="employee-position">Head Nurse</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>EMP-005</td>
+                            <td>mariam.johnson@health.gov</td>
+                            <td>+234-806-789-0123</td>
+                            <td>Nursing Services</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn" onclick="viewEmployee('EMP-005')"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn" onclick="editEmployee('EMP-005')"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn" onclick="deleteEmployee('EMP-005')"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input type="checkbox" class="employee-checkbox">
+                            </td>
+                            <td>
+                                <div class="employee-info">
+                                    <img src="https://picsum.photos/seed/employee6/36/36.jpg" alt="Employee">
+                                    <div>
+                                        <div class="employee-name">Ahmed Hassan</div>
+                                        <div class="employee-position">Logistics Coordinator</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>EMP-006</td>
+                            <td>ahmed.hassan@transport.gov</td>
+                            <td>+234-807-890-1234</td>
+                            <td>Logistics</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn" onclick="viewEmployee('EMP-006')"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn" onclick="editEmployee('EMP-006')"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn" onclick="deleteEmployee('EMP-006')"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input type="checkbox" class="employee-checkbox">
+                            </td>
+                            <td>
+                                <div class="employee-info">
+                                    <img src="https://picsum.photos/seed/employee7/36/36.jpg" alt="Employee">
+                                    <div>
+                                        <div class="employee-name">Grace Nwankwo</div>
+                                        <div class="employee-position">Student Affairs Officer</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>EMP-007</td>
+                            <td>grace.nwankwo@education.gov</td>
+                            <td>+234-808-901-2345</td>
+                            <td>Student Affairs</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn" onclick="viewEmployee('EMP-007')"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn" onclick="editEmployee('EMP-007')"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn" onclick="deleteEmployee('EMP-007')"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input type="checkbox" class="employee-checkbox">
+                            </td>
+                            <td>
+                                <div class="employee-info">
+                                    <img src="https://picsum.photos/seed/employee8/36/36.jpg" alt="Employee">
+                                    <div>
+                                        <div class="employee-name">David Mensah</div>
+                                        <div class="employee-position">Senior Auditor</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>EMP-008</td>
+                            <td>david.mensah@finance.gov</td>
+                            <td>+234-809-012-3456</td>
+                            <td>Auditing</td>
+                            <td><span class="status-badge inactive">Inactive</span></td>
+                            <td>
+                                <div class="actions">
+                                    <button class="action-btn" onclick="viewEmployee('EMP-008')"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn" onclick="editEmployee('EMP-008')"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn" onclick="deleteEmployee('EMP-008')"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <!-- Pagination -->
+                <div class="pagination">
+                    <div class="pagination-info">
+                        Showing 1 to 8 of 1300 entries
+                    </div>
+                    <div class="pagination-controls">
+                        <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <button class="page-btn">4</button>
+                        <button class="page-btn">5</button>
+                        <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add/Edit Employee Modal -->
+    <div id="employeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Add New Employee</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="employeeForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" class="form-control" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" class="form-control" id="lastName" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" class="form-control" id="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ministry">Ministry</label>
+                            <select class="form-control" id="ministry" required>
+                                <option value="">Select Ministry</option>
+                                <option value="health">Health</option>
+                                <option value="education">Education</option>
+                                <option value="finance">Finance</option>
+                                <option value="technology">Technology</option>
+                                <option value="transportation">Transportation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <select class="form-control" id="department" required>
+                                <option value="">Select Department</option>
+                                <option value="medical">Medical Services</option>
+                                <option value="nursing">Nursing Services</option>
+                                <option value="curriculum">Curriculum Development</option>
+                                <option value="student">Student Affairs</option>
+                                <option value="budget">Budget Planning</option>
+                                <option value="auditing">Auditing</option>
+                                <option value="software">Software Development</option>
+                                <option value="logistics">Logistics</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="position">Position</label>
+                            <input type="text" class="form-control" id="position" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="status">Status</label>
+                            <select class="form-control" id="status" required>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="on-leave">On Leave</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea class="form-control" id="address" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="saveEmployee()">Save Employee</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigate to different pages
+        function navigateTo(page) {
+            if (page === 'dashboard') {
+                window.location.href = 'index.html';
+            } else {
+                alert(`Navigating to ${page} page`);
+            }
+        }
+        
+        // Toggle notifications
+        function toggleNotifications() {
+            alert('You have 3 new notifications:\n1. New employee registration\n2. Attendance report ready\n3. System update available');
+        }
+        
+        // Filter employees
+        function filterEmployees() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toUpperCase();
+            const table = document.getElementById('employeeTable');
+            const tr = table.getElementsByTagName('tr');
+            
+            for (let i = 1; i < tr.length; i++) {
+                let td = tr[i].getElementsByTagName('td');
+                let txtValue = '';
+                
+                for (let j = 0; j < td.length; j++) {
+                    txtValue += td[j].textContent || td[j].innerText;
+                }
+                
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                    tr[i].style.display = '';
+                } else {
+                    tr[i].style.display = 'none';
+                }
+            }
+        }
+        
+        // Toggle filter options
+        function toggleFilterOptions() {
+            alert('Filter options would open here with options to filter by:\n- Ministry\n- Department\n- Status\n- Position');
+        }
+        
+        // Export employees
+        function exportEmployees() {
+            alert('Exporting employee data to CSV file...');
+        }
+        
+        // Import employees
+        function importEmployees() {
+            alert('Opening file dialog to import employee data from CSV file...');
+        }
+        
+        // Toggle select all checkboxes
+        function toggleSelectAll() {
+            const selectAll = document.getElementById('selectAll');
+            const checkboxes = document.querySelectorAll('.employee-checkbox');
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = selectAll.checked;
+            });
+        }
+        
+        // Open add employee modal
+        function openAddEmployeeModal() {
+            document.getElementById('modalTitle').textContent = 'Add New Employee';
+            document.getElementById('employeeForm').reset();
+            document.getElementById('employeeModal').style.display = 'flex';
+        }
+        
+        // View employee details
+        function viewEmployee(id) {
+            alert(`Viewing details for employee ID: ${id}`);
+        }
+        
+        // Edit employee
+        function editEmployee(id) {
+            document.getElementById('modalTitle').textContent = 'Edit Employee';
+            // In a real application, this would populate the form with employee data
+            document.getElementById('employeeModal').style.display = 'flex';
+        }
+        
+        // Delete employee
+        function deleteEmployee(id) {
+            if (confirm(`Are you sure you want to delete employee with ID: ${id}?`)) {
+                alert(`Employee with ID: ${id} has been deleted`);
+                // In a real application, this would remove the row from the table
+            }
+        }
+        
+        // Close modal
+        function closeModal() {
+            document.getElementById('employeeModal').style.display = 'none';
+        }
+        
+        // Save employee
+        function saveEmployee() {
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            
+            if (!firstName || !lastName) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            alert(`Employee ${firstName} ${lastName} has been saved successfully`);
+            closeModal();
+            
+            // In a real application, this would save the data and refresh the table
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('employeeModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

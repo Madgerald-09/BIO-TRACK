@@ -1,5 +1,4 @@
-// static/admin_login.js
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     // Form elements
     const adminLoginForm = document.getElementById('adminLoginForm');
     const adminUsername = document.getElementById('adminUsername');
@@ -9,251 +8,504 @@ document.addEventListener('DOMContentLoaded', function() {
     const adminMinistrySelect = document.getElementById('adminMinistry');
     const adminDepartmentSelect = document.getElementById('adminDepartment');
     const adminOfficeSelect = document.getElementById('adminOffice');
-    const fingerprintToggle = document.getElementById('fingerprintToggle');
-    const facialVerificationToggle = document.getElementById('facialVerificationToggle');
-    const fingerprintOption = document.getElementById('fingerprintOption');
-    const facialVerificationOption = document.getElementById('facialVerificationOption');
     const adminSignInBtn = document.getElementById('adminSignIn');
     const adminNotificationContainer = document.getElementById('adminNotificationContainer');
+    const testLoginBtn = document.getElementById('testLoginBtn');
+
+    // Biometric elements
+    const startFaceVerification = document.getElementById('startFaceVerification');
+    const startFingerprintVerification = document.getElementById('startFingerprintVerification');
+    const faceScannerModal = document.getElementById('faceScannerModal');
+    const successModal = document.getElementById('successModal');
+    const closeScannerButtons = document.querySelectorAll('.close-scanner');
+    const startFaceScan = document.getElementById('startFaceScan');
+    const cancelFaceScan = document.getElementById('cancelFaceScan');
+
+    // Status elements
+    const fingerprintStatus = document.getElementById('fingerprintStatus');
+    const facialStatus = document.getElementById('facialStatus');
+
+    // Verification states
+    let biometricVerified = false;
+    let selectedBiometricType = null; // 'face' or 'fingerprint'
+    let currentScanActive = false;
+
+    // Ministry-Department mapping for Abia State
+    const ministryDepartments = {
+        'Health': [
+            'Public Health Department',
+            'Hospital Services',
+            'Medical Research & Training',
+            'Primary Healthcare',
+            'Disease Control'
+        ],
+        'Agriculture': [
+            'Extension Services',
+            'Agro-Processing',
+            'Fisheries Department',
+            'Livestock Development',
+            'Crop Production'
+        ],
+        'Education': [
+            'Primary Education',
+            'Secondary Education',
+            'Tertiary Education',
+            'Quality Assurance',
+            'Educational Planning'
+        ],
+        'Works': [
+            'Road Construction',
+            'Building Maintenance',
+            'Urban Planning',
+            'Project Monitoring',
+            'Infrastructure Development'
+        ],
+        'Finance': [
+            'Budget Department',
+            'Treasury',
+            'Audit Department',
+            'Revenue Generation',
+            'Accounts'
+        ],
+        'Justice': [
+            'Legal Services',
+            'Public Prosecution',
+            'Judicial Support',
+            'Legal Drafting',
+            'ADR Department'
+        ],
+        'Environment': [
+            'Environmental Protection',
+            'Waste Management',
+            'Forestry Department',
+            'Climate Change',
+            'Sanitation'
+        ],
+        'Women Affairs': [
+            'Women Empowerment',
+            'Child Development',
+            'Social Welfare',
+            'Gender Affairs',
+            'Community Development'
+        ]
+    };
+
+    // Office locations for Abia State
+    const officeLocations = {
+        'Head Office': 'Head Office, Government House, Umuahia',
+        'Zonal Office': 'Zonal Office, Aba',
+        'LGA Office': 'Local Government Secretariat',
+        'Field Office': 'Field Operations Office',
+        'Monitoring Office': 'Monitoring & Evaluation Office'
+    };
+
+    // Initialize ministry-department relationship
+    adminMinistrySelect.addEventListener('change', function () {
+        const selectedMinistry = this.value;
+        const deptSelect = document.getElementById('adminDepartment');
+
+        if (selectedMinistry && ministryDepartments[selectedMinistry]) {
+            deptSelect.innerHTML = '<option value="" disabled selected>Select Department</option>';
+
+            ministryDepartments[selectedMinistry].forEach(dept => {
+                const option = document.createElement('option');
+                option.value = dept.toLowerCase().replace(/\s+/g, '-');
+                option.textContent = dept;
+                deptSelect.appendChild(option);
+            });
+
+            deptSelect.disabled = false;
+            deptSelect.style.borderColor = '#bbdefb';
+        } else {
+            deptSelect.innerHTML = '<option value="" selected>First select Ministry</option>';
+            deptSelect.disabled = true;
+        }
+
+        updateSignInButton();
+    });
+
+    // Update office description on selection
+    adminOfficeSelect.addEventListener('change', function () {
+        const selectedOffice = this.value;
+        if (officeLocations[selectedOffice]) {
+            // Could add a tooltip or description here
+            console.log(`Selected: ${officeLocations[selectedOffice]}`);
+        }
+    });
 
     // Toggle password visibility
-    togglePasswordBtn.addEventListener('click', function() {
+    togglePasswordBtn.addEventListener('click', function () {
         const type = adminPassword.getAttribute('type') === 'password' ? 'text' : 'password';
         adminPassword.setAttribute('type', type);
         this.classList.toggle('fa-eye');
         this.classList.toggle('fa-eye-slash');
     });
 
-    // Show notification function
-    function showAdminNotification(message, type = 'success') {
-        // Clear previous notifications
+    // Enhanced notification function
+    function showAdminNotification(message, type = 'info', duration = 5000) {
         adminNotificationContainer.innerHTML = '';
-        
-        // Create notification element
+
         const notification = document.createElement('div');
-        notification.className = 'notification';
-        notification.textContent = message;
-        
-        // Set color based on type
-        if (type === 'error') {
-            notification.style.backgroundColor = '#e74c3c';
-        } else if (type === 'warning') {
-            notification.style.backgroundColor = '#f39c12';
-        } else if (type === 'info') {
-            notification.style.backgroundColor = '#3498db';
-        } else {
-            notification.style.backgroundColor = '#2ecc71';
+        notification.className = `notification ${type}`;
+
+        let icon = '';
+        switch (type) {
+            case 'success': icon = 'check-circle'; break;
+            case 'error': icon = 'exclamation-circle'; break;
+            case 'warning': icon = 'exclamation-triangle'; break;
+            case 'info': icon = 'info-circle'; break;
         }
-        
-        // Add to container
+
+        notification.innerHTML = `
+            <i class="fas fa-${icon}"></i>
+            <span>${message}</span>
+        `;
+
         adminNotificationContainer.appendChild(notification);
-        
-        // Remove after 5 seconds
+
         setTimeout(() => {
             notification.style.animation = 'slideOut 0.3s ease-out';
             setTimeout(() => notification.remove(), 300);
-        }, 5000);
+        }, duration);
     }
 
-    // Toggle verification options
-    fingerprintOption.addEventListener('click', function() {
-        fingerprintToggle.checked = !fingerprintToggle.checked;
-        updateVerificationStatus();
-    });
+    // Update sign in button state
+    function updateSignInButton() {
+        const formValid = validateBasicForm();
+        const biometricValid = biometricVerified;
 
-    facialVerificationOption.addEventListener('click', function() {
-        facialVerificationToggle.checked = !facialVerificationToggle.checked;
-        updateVerificationStatus();
-    });
-
-    function updateVerificationStatus() {
-        if (fingerprintToggle.checked) {
-            fingerprintOption.style.borderColor = '#2ecc71';
-            fingerprintOption.style.backgroundColor = '#f8fff9';
+        if (formValid && biometricValid) {
+            adminSignInBtn.disabled = false;
+            adminSignInBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign in to Admin Dashboard';
         } else {
-            fingerprintOption.style.borderColor = '#dfe6e9';
-            fingerprintOption.style.backgroundColor = 'transparent';
-        }
-        
-        if (facialVerificationToggle.checked) {
-            facialVerificationOption.style.borderColor = '#2ecc71';
-            facialVerificationOption.style.backgroundColor = '#f8fff9';
-        } else {
-            facialVerificationOption.style.borderColor = '#dfe6e9';
-            facialVerificationOption.style.backgroundColor = 'transparent';
+            adminSignInBtn.disabled = true;
+            if (!formValid) {
+                adminSignInBtn.innerHTML = '<i class="fas fa-lock"></i> Complete Form to Sign In';
+            } else {
+                adminSignInBtn.innerHTML = '<i class="fas fa-fingerprint"></i> Biometric Verification Required';
+            }
         }
     }
 
-    // Simulate fingerprint verification
-    function simulateFingerprintVerification() {
-        return new Promise((resolve) => {
-            showAdminNotification('Scanning fingerprint... Please place your finger on the scanner', 'info');
-            
-            setTimeout(() => {
-                // Simulate success 80% of the time
-                const success = Math.random() > 0.2;
-                if (success) {
-                    resolve(true);
-                    showAdminNotification('Fingerprint verified successfully!', 'success');
-                } else {
-                    resolve(false);
-                    showAdminNotification('Fingerprint verification failed. Please try again.', 'error');
-                }
-            }, 2000);
-        });
+    // Basic form validation (without biometric)
+    function validateBasicForm() {
+        if (!adminUsername.value.trim()) return false;
+        if (!adminPassword.value) return false;
+        if (!adminLgaSelect.value) return false;
+        if (!adminMinistrySelect.value) return false;
+        if (!adminDepartmentSelect.value || adminDepartmentSelect.disabled) return false;
+        if (!adminOfficeSelect.value) return false;
+
+        return true;
     }
 
-    // Simulate facial verification
-    function simulateFacialVerification() {
-        return new Promise((resolve) => {
-            showAdminNotification('Starting facial recognition... Please look at the camera', 'info');
-            
-            setTimeout(() => {
-                // Simulate success 85% of the time
-                const success = Math.random() > 0.15;
-                if (success) {
-                    resolve(true);
-                    showAdminNotification('Facial verification successful!', 'success');
-                } else {
-                    resolve(false);
-                    showAdminNotification('Facial verification failed. Please try again.', 'error');
-                }
-            }, 3000);
-        });
-    }
-
-    // Form validation
+    // Full form validation
     function validateAdminForm() {
-        let isValid = true;
-        
-        if (!adminUsername.value.trim()) {
-            showAdminNotification('Please enter your admin username', 'error');
-            isValid = false;
+        if (!validateBasicForm()) {
+            showAdminNotification('Please complete all form fields', 'error');
+            return false;
         }
-        
-        if (!adminPassword.value) {
-            showAdminNotification('Please enter your admin password', 'error');
-            isValid = false;
+
+        if (!biometricVerified) {
+            showAdminNotification('Please complete biometric verification', 'error');
+            return false;
         }
-        
-        if (adminLgaSelect.value === '' || adminLgaSelect.value === null) {
-            showAdminNotification('Please select your LGA', 'error');
-            isValid = false;
-        }
-        
-        if (adminMinistrySelect.value === '' || adminMinistrySelect.value === null) {
-            showAdminNotification('Please select your Ministry', 'error');
-            isValid = false;
-        }
-        
-        if (adminDepartmentSelect.value === '' || adminDepartmentSelect.value === null) {
-            showAdminNotification('Please select your Department', 'error');
-            isValid = false;
-        }
-        
-        if (adminOfficeSelect.value === '' || adminOfficeSelect.value === null) {
-            showAdminNotification('Please select your Office', 'error');
-            isValid = false;
-        }
-        
-        // At least one verification method should be selected
-        if (!fingerprintToggle.checked && !facialVerificationToggle.checked) {
-            showAdminNotification('Please enable at least one verification method', 'error');
-            isValid = false;
-        }
-        
-        return isValid;
+
+        return true;
     }
+
+    // Open face scanner modal
+    function openFaceScanner() {
+        if (currentScanActive) return;
+
+        faceScannerModal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+
+        // Reset scanner state
+        const progressFill = faceScannerModal.querySelector('.progress-fill');
+        const progressText = faceScannerModal.querySelector('.progress-text span');
+        const instructionSteps = faceScannerModal.querySelectorAll('.instruction-step');
+
+        if (progressFill) progressFill.style.width = '0%';
+        if (progressText) progressText.textContent = '0%';
+
+        instructionSteps.forEach(step => step.classList.remove('active'));
+        if (instructionSteps[0]) instructionSteps[0].classList.add('active');
+    }
+
+    // Close scanner modal
+    function closeFaceScanner() {
+        faceScannerModal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+        currentScanActive = false;
+    }
+
+    // Simulate scan progress
+    async function simulateScanStep(start, end, progressFill, progressText) {
+        for (let i = start; i <= end; i++) {
+            if (!currentScanActive) break;
+
+            await new Promise(resolve => setTimeout(resolve, 30));
+            if (progressFill) progressFill.style.width = `${i}%`;
+            if (progressText) progressText.textContent = `${i}%`;
+        }
+    }
+
+    // Fingerprint verification using WebAuthn
+    async function verifyFingerprint() {
+        if (!window.PublicKeyCredential) {
+            showAdminNotification('Fingerprint not supported in this browser', 'error');
+            return false;
+        }
+
+        try {
+            showAdminNotification('Touch your fingerprint sensor...', 'info', 3000);
+
+            // Simulate fingerprint verification (in real app, use WebAuthn API)
+            await new Promise(resolve => setTimeout(resolve, 2000));
+
+            // For demo purposes, always succeed
+            biometricVerified = true;
+            selectedBiometricType = 'fingerprint';
+
+            // Update UI
+            fingerprintStatus.className = 'verification-status status-success';
+            fingerprintStatus.innerHTML = '<i class="fas fa-check"></i> Fingerprint Verified';
+            fingerprintStatus.style.display = 'block';
+
+            document.getElementById('fingerprintOption').classList.add('active');
+
+            showAdminNotification('Fingerprint verification successful!', 'success');
+            showSuccessModal();
+
+            return true;
+
+        } catch (error) {
+            console.error('Fingerprint error:', error);
+            showAdminNotification('Fingerprint verification failed', 'error');
+            return false;
+        }
+    }
+
+    // Show success modal
+    function showSuccessModal() {
+        successModal.style.display = 'flex';
+        updateSignInButton();
+
+        // Auto-submit after 3 seconds
+        setTimeout(() => {
+            if (validateAdminForm()) {
+                processLogin();
+            }
+        }, 3000);
+    }
+
+    // Process login
+    async function processLogin() {
+        const originalText = adminSignInBtn.innerHTML;
+        adminSignInBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Finalizing Login...';
+        adminSignInBtn.disabled = true;
+
+        try {
+            // Simulate API call
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            showAdminNotification('Login successful! Redirecting to dashboard...', 'success');
+
+            // Store login session
+            const loginData = {
+                username: adminUsername.value,
+                ministry: adminMinistrySelect.value,
+                department: adminDepartmentSelect.value,
+                lga: adminLgaSelect.value,
+                office: adminOfficeSelect.value,
+                biometricType: selectedBiometricType,
+                timestamp: new Date().toISOString()
+            };
+
+            localStorage.setItem('bioTrackAdminSession', JSON.stringify(loginData));
+
+            // Redirect to dashboard
+            setTimeout(() => {
+                window.location.href = 'admin_dashboard.html';
+            }, 2000);
+
+        } catch (error) {
+            showAdminNotification('Login failed. Please try again.', 'error');
+            adminSignInBtn.innerHTML = originalText;
+            adminSignInBtn.disabled = false;
+            console.error('Login error:', error);
+        }
+    }
+
+    // Face verification handler
+    startFaceVerification.addEventListener('click', function (event) {
+        event.preventDefault();
+
+        if (!validateBasicForm()) {
+            showAdminNotification('Please complete the form first', 'warning');
+            return;
+        }
+
+        selectedBiometricType = 'face';
+        openFaceScanner();
+    });
+
+    // Fingerprint verification handler
+    startFingerprintVerification.addEventListener('click', async function () {
+        if (!validateBasicForm()) {
+            showAdminNotification('Please complete the form first', 'warning');
+            return;
+        }
+
+        selectedBiometricType = 'fingerprint';
+        await verifyFingerprint();
+    });
+
+    // Close scanner buttons
+    closeScannerButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+            closeFaceScanner();
+        });
+    });
+
+    // Cancel face scan
+    cancelFaceScan.addEventListener('click', function () {
+        currentScanActive = false;
+        showAdminNotification('Face scan cancelled', 'warning');
+        closeFaceScanner();
+    });
+
+    // Start face scan simulation
+    startFaceScan.addEventListener('click', async function () {
+        if (currentScanActive) return;
+        currentScanActive = true;
+
+        const progressFill = faceScannerModal.querySelector('.progress-fill');
+        const progressText = faceScannerModal.querySelector('.progress-text span');
+        const instructionSteps = faceScannerModal.querySelectorAll('.instruction-step');
+
+        this.disabled = true;
+        cancelFaceScan.disabled = true;
+
+        showAdminNotification('Starting face verification...', 'info', 2000);
+
+        // Step 1: Look straight
+        await simulateScanStep(0, 30, progressFill, progressText);
+        instructionSteps[0].classList.remove('active');
+        instructionSteps[1].classList.add('active');
+
+        // Step 2: Turn right
+        await simulateScanStep(30, 60, progressFill, progressText);
+        instructionSteps[1].classList.remove('active');
+        instructionSteps[2].classList.add('active');
+
+        // Step 3: Turn left
+        await simulateScanStep(60, 90, progressFill, progressText);
+        instructionSteps[2].classList.remove('active');
+
+        // Step 4: Verification
+        await simulateScanStep(90, 100, progressFill, progressText);
+
+        // Scan complete
+        setTimeout(() => {
+            biometricVerified = true;
+            selectedBiometricType = 'face';
+
+            // Update UI
+            facialStatus.className = 'verification-status status-success';
+            facialStatus.innerHTML = '<i class="fas fa-check"></i> Face Verified Successfully';
+            facialStatus.style.display = 'block';
+
+            document.getElementById('facialVerificationOption').classList.add('active');
+
+            showAdminNotification('Face verification successful!', 'success');
+
+            closeFaceScanner();
+            showSuccessModal();
+
+            this.disabled = false;
+            cancelFaceScan.disabled = false;
+        }, 500);
+    });
+
+    // Test login button
+    testLoginBtn.addEventListener('click', function () {
+        // Fill form with test data
+        adminUsername.value = 'admin@abiastate.gov.ng';
+        adminPassword.value = 'SecurePass123';
+        adminLgaSelect.value = 'Umuahia North';
+        adminMinistrySelect.value = 'Health';
+
+        // Trigger department population
+        adminMinistrySelect.dispatchEvent(new Event('change'));
+
+        setTimeout(() => {
+            adminDepartmentSelect.value = 'public-health-department';
+            adminOfficeSelect.value = 'Head Office';
+        }, 100);
+
+        showAdminNotification('Test credentials loaded. Complete biometric verification.', 'info');
+    });
 
     // Form submission
-    adminLoginForm.addEventListener('submit', async function(event) {
+    adminLoginForm.addEventListener('submit', async function (event) {
         event.preventDefault();
-        
+
         if (validateAdminForm()) {
-            // Show loading state
-            adminSignInBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
-            adminSignInBtn.disabled = true;
-            
-            try {
-                let verificationPassed = false;
-                
-                // Perform verification based on selected methods
-                if (fingerprintToggle.checked) {
-                    const fingerprintResult = await simulateFingerprintVerification();
-                    if (fingerprintResult) {
-                        verificationPassed = true;
-                    }
+            await processLogin();
+        }
+    });
+
+    // Real-time form validation
+    const adminFormInputs = [adminUsername, adminPassword, adminLgaSelect, adminMinistrySelect, adminDepartmentSelect, adminOfficeSelect];
+
+    adminFormInputs.forEach(input => {
+        if (input) {
+            input.addEventListener('input', function () {
+                if (this.value.trim() !== '') {
+                    this.style.borderColor = '#2ecc71';
                 }
-                
-                if (facialVerificationToggle.checked && !verificationPassed) {
-                    const facialResult = await simulateFacialVerification();
-                    if (facialResult) {
-                        verificationPassed = true;
-                    }
-                }
-                
-                if (verificationPassed) {
-                    // In a real application, you would make an API call to your Django backend
-                    console.log('Admin Login Data:', {
-                        username: adminUsername.value,
-                        password: adminPassword.value,
-                        lga: adminLgaSelect.value,
-                        ministry: adminMinistrySelect.value,
-                        department: adminDepartmentSelect.value,
-                        office: adminOfficeSelect.value,
-                        fingerprint: fingerprintToggle.checked,
-                        facial: facialVerificationToggle.checked
-                    });
-                    
-                    showAdminNotification('Admin verification complete! Redirecting to admin dashboard...', 'success');
-                    
-                    // In a real app, you would redirect to the admin dashboard
-                    // setTimeout(() => {
-                    //     window.location.href = '/admin-dashboard/';
-                    // }, 2000);
-                } else {
-                    showAdminNotification('Admin verification failed. Please try again.', 'error');
-                }
-            } catch (error) {
-                showAdminNotification('An error occurred during verification', 'error');
-                console.error('Verification error:', error);
-            } finally {
-                // Reset button
-                adminSignInBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign in';
-                adminSignInBtn.disabled = false;
+                updateSignInButton();
+            });
+
+            input.addEventListener('change', function () {
+                updateSignInButton();
+            });
+
+            input.addEventListener('focus', function () {
+                this.style.boxShadow = '0 0 0 3px rgba(46, 204, 113, 0.1)';
+            });
+
+            input.addEventListener('blur', function () {
+                this.style.boxShadow = 'none';
+            });
+        }
+    });
+
+    // Close modals when clicking outside
+    window.addEventListener('click', function (event) {
+        if (event.target === faceScannerModal) {
+            closeFaceScanner();
+        }
+        if (event.target === successModal) {
+            successModal.style.display = 'none';
+        }
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            if (faceScannerModal.style.display === 'flex') {
+                closeFaceScanner();
+            }
+            if (successModal.style.display === 'flex') {
+                successModal.style.display = 'none';
             }
         }
     });
 
-    // Form field validation on blur
-    const adminFormInputs = [adminUsername, adminPassword, adminLgaSelect, adminMinistrySelect, adminDepartmentSelect, adminOfficeSelect];
-    
-    adminFormInputs.forEach(input => {
-        input.addEventListener('blur', function() {
-            if (this.value.trim() === '' && this.hasAttribute('required')) {
-                this.style.borderColor = '#e74c3c';
-            } else {
-                this.style.borderColor = '#dfe6e9';
-            }
-        });
-        
-        input.addEventListener('focus', function() {
-            this.style.borderColor = '#2ecc71';
-        });
-    });
-
-    // Initialize select styling
-    const adminSelects = document.querySelectorAll('select');
-    adminSelects.forEach(select => {
-        select.addEventListener('change', function() {
-            if (this.value) {
-                this.style.color = '#2c3e50';
-            }
-        });
-    });
-
-    // Initialize verification status
-    updateVerificationStatus();
-
-    console.log('Admin Login Page Loaded');
+    // Initialize
+    updateSignInButton();
+    console.log('BioTrack Admin Login Page Loaded - Abia State Government');
 });

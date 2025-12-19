@@ -1,201 +1,293 @@
-<!-- templates/admin_login.html -->
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BioTrack - Staff Login</title>
     <link rel="stylesheet" href="admin_login.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-  </head>
-  <body>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- FaceIO Integration -->
+    <script src="https://cdn.faceio.net/fio.js"></script>
+</head>
+<body>
     <div class="admin-login-container">
-      <div class="header-section">
-        <h1 class="logo">BioTrack</h1>
-        <h2 class="admin-title">ADMIN LOGIN</h2>
-        <p class="admin-subtitle">Verify you are an Admin to login in</p>
-      </div>
+        <div class="header-section">
+            <h1 class="logo">BioTrack</h1>
+            <h2 class="admin-title">ADMIN LOGIN</h2>
+            <p class="admin-subtitle">Abia State Biometric Authentication System</p>
+        </div>
 
-      <div class="login-form-container">
-        <form id="adminLoginForm" class="admin-login-form">
-          <div class="form-section">
-            <h3 class="form-section-title">Admin Username</h3>
-            <div class="input-group">
-              <div class="input-with-icon">
-                <i class="fas fa-user-shield"></i>
-                <input
-                  type="text"
-                  id="adminUsername"
-                  placeholder="Enter your username"
-                  required
-                />
-              </div>
+        <div class="login-form-container">
+            <form id="adminLoginForm" class="admin-login-form">
+                <!-- Credentials Section -->
+                <div class="form-section">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-user-cog"></i> Admin Credentials
+                    </h3>
+                    <div class="input-group">
+                        <div class="input-with-icon">
+                            <i class="fas fa-user-shield"></i>
+                            <input
+                                type="text"
+                                id="adminUsername"
+                                placeholder="Enter your username"
+                                required
+                            />
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <div class="input-with-icon">
+                            <i class="fas fa-key"></i>
+                            <input
+                                type="password"
+                                id="adminPassword"
+                                placeholder="Enter your password"
+                                required
+                            />
+                            <i class="fas fa-eye toggle-password" id="toggleAdminPassword"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Organization details -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-building"></i> Organization Details
+                    </h2>
+                    <div class="organization-details">
+                        <div class="form-group">
+                            <label for="adminLGA"><i class="fas fa-map-marker-alt"></i> LGA</label>
+                            <div class="select-wrapper">
+                                <select id="adminLGA" required>
+                                    <option value="" disabled selected>Select LGA</option>
+                                    <option value="Aba North">Aba North</option>
+                                    <option value="Aba South">Aba South</option>
+                                    <option value="Arochukwu">Arochukwu</option>
+                                    <option value="Bende">Bende</option>
+                                    <option value="Ikwuano">Ikwuano</option>
+                                    <option value="Isiala Ngwa North">Isiala Ngwa North</option>
+                                    <option value="Isiala Ngwa South">Isiala Ngwa South</option>
+                                    <option value="Isuikwuato">Isuikwuato</option>
+                                    <option value="Obingwa">Obingwa</option>
+                                    <option value="Ohafia">Ohafia</option>
+                                    <option value="Osisioma Ngwa">Osisioma Ngwa</option>
+                                    <option value="Ugwunagbo">Ugwunagbo</option>
+                                    <option value="Ukwa East">Ukwa East</option>
+                                    <option value="Ukwa West">Ukwa West</option>
+                                    <option value="Umuahia North">Umuahia North</option>
+                                    <option value="Umuahia South">Umuahia South</option>
+                                    <option value="Umu Nneochi">Umu Nneochi</option>
+                                </select>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adminMinistry"><i class="fas fa-landmark"></i> Ministry</label>
+                            <div class="select-wrapper">
+                                <select id="adminMinistry" required>
+                                    <option value="" disabled selected>Select Ministry</option>
+                                    <option value="Health">Ministry of Health</option>
+                                    <option value="Agriculture">Ministry of Agriculture</option>
+                                    <option value="Education">Ministry of Education</option>
+                                    <option value="Works">Ministry of Works</option>
+                                    <option value="Finance">Ministry of Finance</option>
+                                    <option value="Justice">Ministry of Justice</option>
+                                    <option value="Environment">Ministry of Environment</option>
+                                    <option value="Women Affairs">Ministry of Women Affairs</option>
+                                </select>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adminDepartment"><i class="fas fa-sitemap"></i> Department</label>
+                            <div class="select-wrapper">
+                                <select id="adminDepartment" required disabled>
+                                    <option value="" selected>First select Ministry</option>
+                                </select>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adminOffice"><i class="fas fa-briefcase"></i> Office</label>
+                            <div class="select-wrapper">
+                                <select id="adminOffice" required>
+                                    <option value="" disabled selected>Select Office</option>
+                                    <option value="Head Office">Head Office, Umuahia</option>
+                                    <option value="Zonal Office">Zonal Office</option>
+                                    <option value="LGA Office">LGA Office</option>
+                                    <option value="Field Office">Field Office</option>
+                                    <option value="Monitoring Office">Monitoring Office</option>
+                                </select>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verify your identity -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-id-card"></i> Biometric Verification
+                    </h2>
+                    <p class="section-subtitle">Choose ONE verification method (Face or Fingerprint)</p>
+
+                    <div class="verification-methods">
+                        <!-- Fingerprint Verification -->
+                        <div class="verification-option fingerprint-option" id="fingerprintOption">
+                            <div class="verification-icon">
+                                <div class="fingerprint-icon">
+                                    <i class="fas fa-fingerprint"></i>
+                                </div>
+                            </div>
+                            <div class="verification-info">
+                                <h4>Fingerprint Verification</h4>
+                                <p>Use your device fingerprint sensor for authentication</p>
+                                <div class="verification-status" id="fingerprintStatus"></div>
+                            </div>
+                            <button class="verification-action-btn" id="startFingerprintVerification">
+                                <i class="fas fa-fingerprint"></i> Verify Fingerprint
+                            </button>
+                        </div>
+
+                        <!-- OR Divider -->
+                        <div class="or-divider">
+                            <span>OR</span>
+                        </div>
+
+                        <!-- Facial Verification -->
+                        <div class="verification-option face-option" id="facialVerificationOption">
+                            <div class="verification-icon">
+                                <div class="face-icon">
+                                    <i class="fas fa-user-check"></i>
+                                </div>
+                            </div>
+                            <div class="verification-info">
+                                <h4>Facial Recognition</h4>
+                                <p>Use facial recognition for biometric authentication</p>
+                                <div class="verification-status" id="facialStatus"></div>
+                            </div>
+                            <button class="verification-action-btn" id="startFaceVerification">
+                                <i class="fas fa-camera"></i> Verify Face
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="verification-note">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Only one biometric method required. Face verification includes liveness detection.</span>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn admin-submit" id="adminSignIn" disabled>
+                        <i class="fas fa-sign-in-alt"></i> Sign in to Admin Dashboard
+                    </button>
+                </div>
+
+                <!-- Quick Login Button (for testing) -->
+                <!-- <div class="quick-login">
+                    <p class="quick-login-text">Quick Test Login:</p>
+                    <button class="test-login-btn" id="testLoginBtn" type="button">
+                        <i class="fas fa-rocket"></i> Fill Test Credentials
+                    </button>
+                </div> -->
+
+                <div class="back-to-home">
+                    <a href="index.html" id="backToWelcomeAdmin">
+                        <i class="fas fa-arrow-left"></i> Back to Welcome Page
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <footer class="footer">
+            <p class="footer-text">
+                Made with <i class="fas fa-heart"></i> <strong>@BioTrack</strong> | Abia State Government
+            </p>
+            <p class="footer-subtext">Secure Biometric Authentication System</p>
+        </footer>
+
+        <div class="notification-container" id="adminNotificationContainer"></div>
+    </div>
+
+    <!-- Face Scan Modal -->
+    <div class="scanner-modal" id="faceScannerModal">
+        <div class="scanner-content">
+            <div class="scanner-header">
+                <h3><i class="fas fa-camera"></i> Facial Recognition</h3>
+                <button class="close-scanner">&times;</button>
             </div>
-          </div>
-
-          <div class="form-section">
-            <h3 class="form-section-title">Admin Password</h3>
-            <div class="input-group">
-              <div class="input-with-icon">
-                <i class="fas fa-key"></i>
-                <input
-                  type="password"
-                  id="adminPassword"
-                  placeholder="Enter your password"
-                  required
-                />
-                <i
-                  class="fas fa-eye toggle-password"
-                  id="toggleAdminPassword"
-                ></i>
-              </div>
+            <div class="scanner-body">
+                <div class="scanner-animation">
+                    <div class="face-scanner">
+                        <div class="face-outline">
+                            <div class="face-grid">
+                                <div class="grid-line horizontal"></div>
+                                <div class="grid-line vertical"></div>
+                                <div class="scan-beam"></div>
+                                <div class="face-preview">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="face-instructions">
+                            <div class="instruction-step active">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Look straight at the camera</span>
+                            </div>
+                            <div class="instruction-step">
+                                <i class="fas fa-sync-alt"></i>
+                                <span>Slowly turn head to the right</span>
+                            </div>
+                            <div class="instruction-step">
+                                <i class="fas fa-sync-alt"></i>
+                                <span>Slowly turn head to the left</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="scanner-instruction">Position your face within the frame</p>
+                </div>
+                <div class="scanner-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div class="progress-text">Verification Progress: <span>0%</span></div>
+                </div>
+                <div class="scanner-actions">
+                    <button class="btn-scan" id="startFaceScan">
+                        <i class="fas fa-camera"></i> Start Face Scan
+                    </button>
+                    <button class="btn-cancel" id="cancelFaceScan">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
             </div>
-          </div>
+        </div>
+    </div>
 
-          <div class="form-section">
-            <h2 class="section-title">Organization details</h2>
-
-            <div class="organization-details">
-              <div class="form-group">
-                <label for="adminLGA">LGA</label>
-                <div class="select-wrapper">
-                  <select id="adminLGA" required>
-                    <option value="" disabled selected>Select LGA</option>
-                    <option value="admin-lga1">LGA 1 - Central District</option>
-                    <option value="admin-lga2">LGA 2 - North District</option>
-                    <option value="admin-lga3">LGA 3 - South District</option>
-                    <option value="admin-lga4">LGA 4 - East District</option>
-                    <option value="admin-lga5">LGA 5 - West District</option>
-                  </select>
-                  <i class="fas fa-chevron-down"></i>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="adminMinistry">Ministry</label>
-                <div class="select-wrapper">
-                  <select id="adminMinistry" required>
-                    <option value="" disabled selected>Select Ministry</option>
-                    <option value="admin-health">Ministry of Health</option>
-                    <option value="admin-agriculture">
-                      Ministry of Agriculture
-                    </option>
-                    <option value="admin-environment">
-                      Ministry of Environment
-                    </option>
-                    <option value="admin-science">
-                      Ministry of Science & Technology
-                    </option>
-                  </select>
-                  <i class="fas fa-chevron-down"></i>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="adminDepartment">Department</label>
-                <div class="select-wrapper">
-                  <select id="adminDepartment" required>
-                    <option value="" disabled selected>
-                      Select Department
-                    </option>
-                    <option value="admin-research">
-                      Research & Development
-                    </option>
-                    <option value="admin-field">Field Operations</option>
-                    <option value="admin-lab">Laboratory Services</option>
-                    <option value="admin-data">Data Management</option>
-                  </select>
-                  <i class="fas fa-chevron-down"></i>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="adminOffice">Office</label>
-                <div class="select-wrapper">
-                  <select id="adminOffice" required>
-                    <option value="" disabled selected>Select Office</option>
-                    <option value="admin-main">Main Office</option>
-                    <option value="admin-branch1">Branch Office 1</option>
-                    <option value="admin-branch2">Branch Office 2</option>
-                    <option value="admin-regional">Regional Office</option>
-                  </select>
-                  <i class="fas fa-chevron-down"></i>
-                </div>
-              </div>
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="checkmark">
+                <svg class="checkmark-circle" viewBox="0 0 52 52">
+                    <circle class="checkmark-circle-background" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
             </div>
-          </div>
-
-          <div class="form-section">
-            <h2 class="section-title">Verify your identity</h2>
-
-            <div class="verification-methods">
-              <div class="verification-option" id="fingerprintOption">
-                <div class="verification-icon">
-                  <i class="fas fa-fingerprint"></i>
-                </div>
-                <div class="verification-info">
-                  <h4>Fingerprint</h4>
-                  <p>Use your registered fingerprint for verification</p>
-                </div>
-                <div class="verification-toggle">
-                  <label class="toggle-switch">
-                    <input type="checkbox" id="fingerprintToggle" />
-                    <span class="toggle-slider"></span>
-                  </label>
-                </div>
-              </div>
-
-              <div class="verification-option" id="facialVerificationOption">
-                <div class="verification-icon">
-                  <i class="fas fa-user-check"></i>
-                </div>
-                <div class="verification-info">
-                  <h4>Facial verification</h4>
-                  <p>Use facial recognition for verification</p>
-                </div>
-                <div class="verification-toggle">
-                  <label class="toggle-switch">
-                    <input type="checkbox" id="facialVerificationToggle" />
-                    <span class="toggle-slider"></span>
-                  </label>
-                </div>
-              </div>
+            <h3>Verification Successful!</h3>
+            <p>Biometric verification completed. Redirecting to dashboard...</p>
+            <div class="success-loader">
+                <div class="loader-circle"></div>
             </div>
-          </div>
-
-          <div class="divider"></div>
-
-          <div class="form-actions">
-            <button
-              type="submit"
-              class="submit-btn admin-submit"
-              id="adminSignIn"
-            >
-              <i class="fas fa-sign-in-alt"></i> Sign in
-            </button>
-          </div>
-          <button class="login-btn">Login</button>
-
-          <div class="back-to-home">
-            <a href="index.html" id="backToWelcomeAdmin"
-              ><i class="fas fa-arrow-left"></i> Back to Welcome Page</a
-            >
-          </div>
-        </form>
-      </div>
-
-      <footer class="footer">
-        <p class="footer-text">
-          Made with <i class="fas fa-heart"></i> <strong>@BioTrack</strong>
-        </p>
-      </footer>
-
-      <div class="notification-container" id="adminNotificationContainer"></div>
+        </div>
     </div>
 
     <script src="admin_login.js"></script>
-  </body>
+</body>
 </html>
